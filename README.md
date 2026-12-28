@@ -25,7 +25,7 @@ flowchart LR
   D[Licence] --> R
   R --> K{Is the file complete, and does the first reading fit?}
   K -- fits --> F[Compare the pages]
-  K -- a figure does not fit --> S[Patram reads the figures again, from the last row up]
+  K -- a point does not fit --> S[Patram reads back, report and licence again, from the bottom up]
   S --> F
   F --> O[Officer decides]
 ```
@@ -33,9 +33,9 @@ flowchart LR
 - **The model reads and the formulas decide.** Patram is never asked whether a label is right.
 - **A laboratory figure counts only for its own batch.** If the batch differs, or the sample was analysed after its best
   before date, the answer is `PAPER NEEDED` and no figure is compared.
-- **One reading never accuses a maker.** When a figure, batch or licence number does not fit, both pages are read a second
-  time in the opposite order. The point is stated as a mismatch only if both readings give it. Otherwise it is marked
-  "read by eye".
+- **One reading never accuses a maker.** When a figure, name, date, ingredient or number does not fit, the back of the
+  pack, the report and the licence are read a second time in the opposite order. The point is stated as a mismatch only
+  if both readings give it. Otherwise it is marked "read by eye".
 - **A value that was not read is never passed.** An empty field leads to the officer, not to a clean answer.
 - **Text on a page is not an instruction.** A sentence addressed to a computer is copied, shown to the officer and not followed.
 
@@ -73,12 +73,44 @@ See [`cases/README.md`](cases/README.md) for how the pages were made.
 ## Results
 
 <!-- results -->
-The live run is not published yet. This section is filled in by `score.py` from the runs exported from the Playground.
+| | Right answer | Faulty files stopped | Clean files flagged | Points wrongly stated as a mismatch |
+|---|---|---|---|---|
+| Panchnama | 24 of 24 | 16 of 16 | 0 of 8 | 0 |
+| The same without the second reading | 24 of 24 | 16 of 16 | 0 of 8 | 0 |
+| Patram, one question with every check spelled out | 12 of 24 | 16 of 16 | 8 of 8 | not stated |
+| Patram, one plain question | 8 of 24 | 0 of 16 | 0 of 8 | not stated |
+
+The right reason was named in 15 of 16 faulty files. 322 of 322 printed figures were copied exactly in the first reading. The second reading was used in 14 of 24 files.
+
+Every file: [results/RESULTS.md](results/RESULTS.md).
 <!-- /results -->
 
-The comparison is fair to the model: the baseline gives Patram the same four pages on one sheet and one plain question
-with the same three answers to choose from. A second comparison applies the same rules to the first reading only, to show what
-the second reading adds.
+**What the comparison shows.** Both baselines give Patram the same four pages on one sheet and the same three answers to choose
+from. Asked one plain question, it passed every faulty file; for F13 it wrote that 3650 mg of sodium in the laboratory matches 2400 mg
+on the label. With every check and limit spelled out in the question, it flagged every file, clean ones included; for C03 it called
++1.2 per cent a failure of a 10 per cent limit. Reading was not the problem, comparing was. That is why formulas compare here.
+
+### What went wrong
+
+- **F12, wrong reason.** The answer was right, but the blurred report was called missing instead of unreadable. Patram marked the
+  print as "faint", gave no title, and copied a sentence that is not on the page.
+- **Words are read less well than figures.** The brand Tamarva became "Tamara" on the front of C01, F02 and F11. In F02 and F11 three
+  ingredients came back as one, "Sugar, Butter, Jowar flour". The percentages after ingredients were dropped in every file. No answer
+  changed: the brand is not compared, and allergen words are still found inside a joined row.
+- **The second reading changed no answer in this set.** The score without it is the same. It costs three more readings for each file that has
+  something to check, and is kept because a slip in one reading must not accuse a maker.
+
+### How the runs were made
+
+- The expected answers and pages were committed first. The workflow was then tried on C01 and F03, where C01 raised a false alarm: the
+  maker's name was misread once and the name rule trusted one reading. The rules were changed so that every point needs two readings,
+  a hint that had made Patram invent a line was reworded, and the workflow was frozen. The other 22 files were first read
+  after that, and all 22 were answered right.
+- Files were run in small groups because of the Playground's rate limit. Runs stopped by that limit or by a lost connection gave no answer
+  and were started again. Every file has one finished run with the frozen workflow, and that run is the one scored.
+- The checklist question was written after the plain question had been run, as a harder comparison. It was run once and not tuned. On
+  the baseline sheet each page is three quarters of its size in the main run.
+- The files, the rules and the expected answers have the same author. A set made by someone else would be a harder test.
 
 What has been checked without the model:
 
@@ -101,7 +133,8 @@ In the Playground, import [`workflow/panchnama.json`](workflow/panchnama.json) a
 | Food licence | `cases/4_licence` |
 
 Use the page with the same name from each folder, for example `F03.jpg`. For the baseline, import
-[`workflow/baseline.json`](workflow/baseline.json) and use `cases/one_sheet`. Export the raw results into `results/raw/`.
+[`workflow/baseline.json`](workflow/baseline.json) or [`workflow/baseline_checklist.json`](workflow/baseline_checklist.json) and use
+`cases/one_sheet`. Run about five files at a time to stay under the rate limit. Export the raw results into `results/raw/`.
 
 On your computer (tested with Python 3.13):
 
@@ -133,7 +166,7 @@ python make_page.py           # rebuild index.html, the page for looking through
 
 | Path | What it holds |
 |---|---|
-| `workflow/` | The Playground workflow, the baseline and the script that builds both |
+| `workflow/` | The Playground workflow, the two baselines and the script that builds them |
 | `panchnama/fssai.py`, `rules.py` | Limits with their regulation, and the rules in plain Python |
 | `panchnama/formula.py`, `checks.py`, `simulate.py` | A small interpreter that runs the workflow file without a model |
 | `panchnama/cases.py`, `render.py` | The 24 files and the code that draws them |
