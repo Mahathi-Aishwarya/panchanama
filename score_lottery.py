@@ -1,6 +1,7 @@
 """Score the runs of a lottery round.
 
-    python score_lottery.py 2             read results/round2/*.json, write results/ROUND2.md and the table in README.md
+    python score_lottery.py 2             read results/round2/*.json, write results/ROUND2.md
+    python score_lottery.py all           score every round that was run and write the overview in README.md
     python score_lottery.py 2 --dry-run   use the answer key as a perfect reader: this tests the rules, not Patram
 
 The rules for counting are those of score.py. Added here: how each layout and each kind of damage was read,
@@ -8,12 +9,12 @@ and what the second reading changed.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 from collections import defaultdict
 
 import score
+from panchnama.cases import CASES
 from panchnama.formula import to_date, to_number
 from panchnama.fssai import NUTRIENTS
 from panchnama.lottery import HARD
@@ -22,7 +23,7 @@ from panchnama.rules import BACK, LAB, LICENCE
 from panchnama.simulate import perfect_reader, run
 
 TEXTS = {"e2": (BACK, ("batch", "licence_number")), "e3": (LAB, ("batch",)), "e4": (LICENCE, ("licence_number",))}
-RAN_WITH = {"2": "panchnama_v1.json", "3": "panchnama.json"}  # the version that was frozen when the round was run
+RAN_WITH = {"1": "panchnama_v1.json", "2": "panchnama_v1.json", "3": "panchnama.json"}  # the version that was frozen when the round was run
 DATES = {"e2": (BACK, ("made_on", "best_before")), "e3": (LAB, ("analysed_on",)), "e4": (LICENCE, ("valid_until",))}
 
 
@@ -70,7 +71,40 @@ def accusations(cases, runs) -> list[tuple[str, str]]:
             if p["state"] == "mismatch" and p["code"] not in c.codes]
 
 
+def likely(k: int, n: int) -> str:
+    """The 95 per cent Wilson range of a share, in per cent."""
+    z, p = 1.96, k / n
+    middle, half = p + z * z / (2 * n), z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
+    low, high = (100 * (middle + s * half) / (1 + z * z / n) for s in (-1, 1))
+    return f"{low:.0f} to {high:.0f}"
+
+
+def overview() -> str:
+    """One row for each round and each way of asking."""
+    lines = ["| Round | What answered | Right answer | 95% range | Faulty files stopped | Clean files flagged |", "|---|---|---|---|---|---|"]
+    for name in ("1", *HARD):
+        score.CASES = CASES if name == "1" else HARD[name]
+        score.RAW = score.ROOT / "results" / ("raw" if name == "1" else f"round{name}")
+        if not score.RAW.exists():
+            continue
+        score.use_workflow(RAN_WITH[name])
+        runs, baseline, checklist, _ = score.load()
+        version = "corrected" if RAN_WITH[name] == "panchnama.json" else "first"
+        for who, got in ((f"**Panchnama, {version} version**", {k: score.answer(v) for k, v in runs.items()}),
+                         ("Patram, one question with every check", checklist), ("Patram, one plain question", baseline)):
+            if got:
+                right, stopped, flagged = score.tally(got)
+                lines.append(f"| {name} | {who} | {right} | {likely(*map(int, right.split(' of ')))}% | {stopped} | {flagged} |")
+    return "\n".join(lines)
+
+
 def main() -> None:
+    if sys.argv[1] == "all":
+        text = score.README.read_text(encoding="utf-8")
+        text = re.sub(r"(<!-- rounds -->\n).*?(\n<!-- /rounds -->)", lambda m: m[1] + overview() + m[2], text, flags=re.S)
+        score.README.write_text(text, encoding="utf-8", newline="\n")
+        print(overview())
+        return
     name = sys.argv[1]
     cases = score.CASES = HARD[name]
     score.use_workflow(RAN_WITH[name])
@@ -79,7 +113,7 @@ def main() -> None:
         return
     score.RAW = score.ROOT / "results" / f"round{name}"
     runs, baseline, checklist, notes = score.load()
-    full, short = score.report(runs, baseline, checklist, notes)
+    full, _ = score.report(runs, baseline, checklist, notes)
     lines, slips, total = reading_tables(cases, runs)
     once = accusations(cases, {k: score.one_reading(v) for k, v in runs.items()})
     twice = accusations(cases, runs)
@@ -93,10 +127,6 @@ def main() -> None:
     if notes:
         full += "\n".join(["", "", "## Notes", "", *(f"- {n}" for n in notes)])
     (score.ROOT / "results" / f"ROUND{name}.md").write_text(full.rstrip() + "\n", encoding="utf-8", newline="\n")
-    readme = score.README.read_text(encoding="utf-8")
-    short = short.split("\n\nEvery file:")[0] + f"\n\n{second} Every file: [results/ROUND{name}.md](results/ROUND{name}.md)."
-    readme = re.sub(rf"(<!-- round{name} -->\n).*?(\n<!-- /round{name} -->)", lambda m: m[1] + short + m[2], readme, flags=re.S)
-    score.README.write_text(readme, encoding="utf-8", newline="\n")
     print(full)
 
 
