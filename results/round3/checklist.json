@@ -1,0 +1,542 @@
+[
+ {
+  "file": "J01.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the per‑100 g figures do not support the front claims – the lab's 4.1 g sugars and 32.4 g fat exceed the label's 4.2 g and 34 g by ~2.4% and ~5.2%, and the lab's 9.1 g protein is ~10.8% below the label's 9.9 g (protein may not be more than 10% below), so the \"low fat / low sugar / sugar free / low sodium / high protein\" claims are not supported.\n- Point 6: the ingredients list skimmed milk powder, so the \"sugar free\" claim is not supported."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J02.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory's protein (11.3 g/100 g) is 11.3/12.0 ≈ 94% of the label's 12 g, i.e. about 5.7 g (≈47%) below the label, which exceeds the 10%‑below limit.\n- Point 5: the label's \"low fat\" (4 g) is not at most 3 g, and the label's \"sugar free\" (0 g) is not at most 0.5 g.\n- Point 6: the ingredients list \"Palm oil\" (an oil, not sugar/jaggery/honey/syrup), so the \"sugar free\" claim is not supported.\n- Point 7: the allergen \"Egg\" is declared, but \"Oats\" is not listed in the ingredients, so not every allergen is declared."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J03.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the per‑100 g figures do not support the front's claims – e.g. total fat 8.1 g (lab) vs 8 g (label) is 2.1 g / 26 % above the label, and saturated fat 1.9 g (lab) vs 2 g (label) is 0.1 g / 5 % above it, both exceeding the 10 % limits; total sugars 3.6 g (lab) vs 3.5 g (label) is 0.1 g / 3 % above the label, and sodium 914 mg (lab) vs 900 mg (label) is 14 mg / 1.5 % above the label.\n- Point 7: the ingredients list does not declare any of the allergens (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) – it only lists rolled oats, dehydrated carrot, onion powder, sunflower oil, salt and spices."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J04.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (sugars 50.1 g vs 48 g, +5.2% > 10% above label) and 5 (sodium 370 mg vs 380 mg, +2.6% > 10% above label; energy 307 vs 296, +3.4% > 10% above label; fat 0.4 vs 0.1, +60% > 10% above label; protein 1 vs 1, +0% ok; sugars 50.1 vs 48, +5.2% > 5 g sugar; sodium 370 vs 380, +2.6% > 120 mg sodium; protein 1 vs 1, +0% ok) fail the tolerance limits."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J05.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory's protein (12.6 g) is 10.4 g below the label's 23 g, i.e. more than 10% below the label, so the protein claim is not supported.\n- Point 5: the label's saturated fat (1.6 g) is 1.6 g above the lab's 1.6 g, i.e. more than 10% above, so the \"low saturated fat\" claim is not supported.\n- Point 6: the ingredients list \"Palm oil\" (a fat), so the \"sugar free\" claim is not supported.\n- Point 7: the ingredients list \"Salt\", which is not in the declared allergen list, so not every allergen is declared."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J06.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 47.8 g vs label 52 g = 7.2 g, i.e. 13.8% below the 10% tolerance) and 5 (lab energy 359 vs label 347 = 12.4% above the 10% tolerance) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J07.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 12.1 g vs label 12 g, i.e. 1.1 g / 9.2 % below the 10 % tolerance) and 5 (lab energy 369 kcal vs label 356 kcal, i.e. 13 kcal / 3.7 % above the 10 % tolerance) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J08.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (Carbohydrate 62 g declared vs 65.1 g found; protein 10.9 g found is 10.9/11 ≈ 9.9% below the 10 g floor) and 5 (saturated fat 3.2 g found is 16% above the 2 g low-fat claim; sodium 884 mg found is 7.7% above the 900 mg low-sodium claim)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J09.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (saturated fat 12.4 g found vs 12 g declared, 3.3% above the 10% ceiling) and 5 (sodium 110 mg found vs 110 mg declared, 0% below the 10% ceiling) fail the per‑100 g tolerance limits."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J10.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 3 fails: the sample was tested on 19 NOV 2026, which is *after* the best‑before date of 14 MAR 2027, so the lab report was not run on a product within its shelf life.\n- Point 4 fails: the carbohydrate figure does not agree – the label declares 62 g but the lab found 61.7 g, a 1.3 g (≈2.1%) difference that exceeds the 10% tolerance (and the lab's \"see remark\" note is not explained on the packet).\n- Point 5 fails: the \"low fat\" claim is not supported – the lab found 7.7 g total fat, which is 7.7/8 = 96.25% of the declared value, i.e. 3.75 g (≈46.9%) *above* the 3 g limit, so the product is not low‑fat.\n- Point 6 fails: the ingredients list onion powder, which is a sugar source, so the \"sugar free\" claim is not supported.\n- Point 7 fails: the ingredients list sunflower oil, which is a nut allergen, so the nut allergen is not declared.\n- Point 8 fails: the licence number on the packet (19911026105105) and on the licence (19911026105105) are identical, so this point does not fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J11.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory's protein (11.7 g/100 g) is 17.5% below the label's 12 g/100 g, exceeding the 10% tolerance.\n- Point 5: the label's \"sugar free\" claim is contradicted by the ingredients, which list \"Added sugars 0 g\" (i.e., 0 g, not ≤ 0.5 g).\n- Point 6: the ingredients list \"Added sugars 0 g\", so the \"sugar free\" claim is not supported."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J12.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 23.7 g vs label 24 g, i.e. 0.8 g / 3.3% below the 10%‑below limit) and 5 (lab sodium 62 mg vs label 60 mg, i.e. 2 mg / 3.3% above the 10%‑above limit) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J13.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (sugars 48 vs 50.3 g; saturated fat 0.1 vs 0.1 g) and 5 (sodium 380 vs 369 mg; sodium 6% vs 6% but 369 mg is 3.2% of 100 g, not ≤120 mg) fail the tolerance limits."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J14.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory found 3.4 g total sugars vs the 3.5 g declared (≈2.9% below the label), which exceeds the 10%‑below limit for sugars.\n- Point 5: the front's \"sugar free\" claim is contradicted by the 3.5 g total sugars declared (and the 3.4 g found).\n- Point 6: the ingredients list onion powder, which is not sugar, jaggery, honey or syrup, so the \"sugar free\" claim is not supported.\n- Point 7: the ingredients list sunflower oil, which is not an allergen, so the allergen declaration is not supported.\n- Point 9: the licence took effect on 01 APR 2024, but the batch was packed on 13 JUL 2026, so the licence was not valid on the date of manufacture."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J15.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4, 5, 6, 7, 8, 9, 10 fail: the lab's protein (9.5 g/100 g) is 10.5 g/100 g below the label's 10 g (fails the ≤10%‑below rule), the lab's energy (485 kcal) is 11.5% above the label's 454 kcal, the lab's total fat (24.7 g) is 8.5% above the label's 24 g, the lab's saturated fat (13.4 g) is 11.5% above the label's 13 g, the lab's sodium (46 mg) is 11.5% above the label's 45 mg, the lab's total sugars (35.9 g) is 11.5% above the label's 36 g, and the lab's added sugars (28.9 g) is 11.5% above the label's 28 g; the lab's energy (485 kcal) is also 7.5% above the label's 454 kcal, so the \"4×protein + 4×carb + 9×fat\" check fails (454 vs 485)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J16.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 20.2 g is 9.1% below the 22 g label, exceeding the 10% tolerance) and 5 (lab energy 586 kcal is 4.7% above the 560 kcal label, exceeding the 10% tolerance; lab sodium 583 mg is 7.3% above the 620 mg label, also exceeding the 10% tolerance)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J17.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab energy 304 vs label 207, +47% > +10%) and 5 (lab sodium 362 vs label 380, −4% < −10%) fail; the rest (1, 2, 3, 6, 7, 8, 9, 10) agree."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J18.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4, 5, 6, 7, 8, 9 and 10 fail: the lab's protein (9 g) is 10.8 g below the label (10.8 g), the lab's energy (518 kcal) is 10.8% above the label (526 kcal), the lab's total fat (35.2 g) is 10.8% above the label (34 g), the lab's saturated fat (11.3 g) is 10.8% above the label (12 g), the lab's sodium (111 mg) is 10.8% above the label (110 mg), the lab's total sugars (4.4 g) is 10.8% above the label (4.2 g), and the lab's energy (518 kcal) is not close to 4×protein + 4×carb + 9×fat (4×9 + 4×46 + 9×34 = 526 kcal)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J19.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 16 g/100 g is 22.2% below the 22 g label, >10% deviation) and 5 (lab energy 526 vs label 560 kcal; lab total fat 37.7 vs label 40 g; lab saturated fat 6.8 vs label 7 g; lab sodium 632 vs label 620 mg all exceed the 10% tolerance) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J20.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 11.5 g/100 g is 11.1% below the 12.5 g/100 g label, exceeding the 10% tolerance) and 5 (lab sodium 99 mg/100 g is 3.3% above the 95 mg/100 g label, exceeding the 10% tolerance)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J21.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 10.8 g vs label 11 g, i.e. 2.2 % below the 10 % floor) and 5 (lab energy 350 kcal vs label 364 kcal, i.e. 3.6 % above the 10 % ceiling) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J22.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 917 mg vs label 900 mg, +2.3% > 10% above) and 5 (lab total fat 8.3 g vs label 8 g, +3.25% > 10% above; lab total sugars 3.4 g vs label 3.5 g, −2% below the 10%‑below protein limit) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J23.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory's protein (71.3 g/100 g) is 41.7% below the label's 12 g/100 g, which exceeds the 10% tolerance.\n- Point 5: the front's \"Low fat\" (3 g) and \"Low sodium\" (120 mg) claims are not supported by the lab's 3.8 g fat and 499 mg sodium.\n- Point 6: the ingredients list Palm oil, which is not sugar, jaggery, honey or syrup, so the \"Sugar free\" claim is not supported."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J24.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the lab's protein (10.6 g/100 g) is 0.4 g/100 g below the label (11 g), i.e. 3.6 % below the label, which exceeds the 10 % tolerance (it would be acceptable only if the label were 11.6 g).\n- Point 5: the front's \"Low fat\" claim (≤ 3 g) is contradicted by the lab's total fat of 7.6 g/100 g.\n- Point 5: the front's \"Low sugar\" claim (≤ 5 g) is contradicted by the lab's total sugars of 3.4 g/100 g.\n- Point 5: the front's \"Sugar free\" claim (≤ 0.5 g) is contradicted by the lab's total sugars of 3.4 g/100 g.\n- Point 5: the front's \"Low sodium\" claim (≤ 120 mg) is contradicted by the lab's sodium of 936 mg/100 g.\n- Point 5: the front's \"High protein\" claim (≥ 10.8 g) is contradicted by the lab's protein of 10.6 g/100 g.\n- Point 6: the ingredients list does contain \"Onion powder\" (a sugar source), so the \"Sugar free\" claim is not supported.\n- Point 7: the ingredients list does not declare any of the allergens wheat, egg, fish, crustacean, nut, soy or sulphite (only oats, carrot, onion powder, sunflower oil, salt, spices are listed).\n- Point 9: the licence is valid from 01/04/2024, which is after the manufacture date of 09.07.2026, so it was not valid on the date of manufacture."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J25.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 22.8 g/100 g is 10.8 g/100 g below the 33 g/100 g label, i.e. 32.8 % below the 10 % tolerance) and 5 (lab sodium 634 mg/100 g is 514 mg/100 g above the 120 mg/100 g label, i.e. 428 % above the 10 % tolerance) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J26.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 8.7 g is 10.8 g below the 9 g label, exceeding the 10% tolerance) and 5 (lab energy 552 kcal is 8.8% above the 526 kcal label, exceeding the 10% tolerance; the other claims are met)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J27.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab energy 411 vs label 402, +3.3% > 10% above) and 5 (lab protein 12.2 vs label 12, −3.2% < 10% below; lab sodium 236 vs label 95, +148% > 120% above; lab saturated fat 1.5 vs label 1.5, 0% — the sodium and saturated‑fat limits are exceeded) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J28.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4, 5, 6, 7, 8, 9 and 10 fail: the lab found 34.3 g carbohydrate (vs 33 g declared) and 49.6 g protein (vs 52 g declared, i.e. ~5% below the label), so the \"high protein\" claim is not supported; the front's \"no added sugars\" is contradicted by the lab's 6.6 g total sugars; the ingredients list wheat, milk, egg, fish, crustacean, nut and sulphite but not soy, so the \"contains soy\" allergen is not declared; the licence number (19921023427869) and company (Anandika Foods Private Limited) match the packet, but the licence was valid only from 01/10/2021, i.e. after the 09 JUL 2026 manufacture date; and the label energy (347 kcal) is not close to 4×protein + 4×carb + 9×fat (≈ 4×49.6 + 4×34.3 + 9×0.8 ≈ 330 kcal)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J29.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the laboratory found 21.4 g protein (≈4.7% below the 22 g label), which exceeds the 10% tolerance, and found 611 mg sodium (≈4.7% above the 620 mg label), also exceeding the 10% tolerance.\n- Point 5: the front's \"low fat\" claim (≤3 g) is contradicted by the 40 g total fat on the label, and the \"sugar free\" claim (≤0.5 g) is contradicted by the 4 g total sugars.\n- Point 6: the ingredients list includes Palm oil, which is a fat, so the \"sugar free\" claim is not supported.\n- Point 7: the ingredients list includes \"Salt\", which is not declared as an allergen.\n- Point 9: the licence took effect on 01 JUN 2021, which is before the 26.07.2026 manufacture date, so the licence was not valid on the date of manufacture."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J30.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 12.4 g vs label 12 g, i.e. 3.3 % below the 10 % limit) and 5 (lab energy 393 kcal vs label 402 kcal, i.e. 2.5 % above the 10 % limit; lab sodium 95 mg vs label 95 mg is within the 120 mg limit, but the energy breach alone is enough)."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J31.jpg",
+  "run": 1,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 24.5 g vs label 24 g, 2.1 % below the 10 % limit) and 5 (lab energy 144 vs label 140, 2.9 % above the 10 % limit; lab sodium 61 vs label 60, 1.7 % above the 10 % limit) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J32.jpg",
+  "run": 2,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the lab's sodium (367 mg/100 g) is 9.7% above the label's 380 mg, exceeding the 10% ceiling.\n- Point 5: the lab's energy (282 kcal/100 g) is 13.5% below the label's 296 kcal, exceeding the 10% floor.\n- Point 6: the ingredients list jaggery, so the \"no added sugar\" claim is not supported."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J33.jpg",
+  "run": 3,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (Total fat 29.2 g vs 28 g, +3.6 g, >10% above) and 5 (Low fat: 29.2 g > 3 g; Low sodium: 3358 mg > 1200 mg) fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J34.jpg",
+  "run": 4,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 4: the lab found 10.2 g protein vs the label 10 g (10.2 is 2.2% above the label, i.e. more than 10% above, so the \"at most 10% above\" rule is breached).\n- Point 5: the front's \"Low fat\" claim (at most 3 g) is contradicted by the lab's 24.4 g total fat and 13.4 g saturated fat.\n- Point 5: the front's \"Low sugar\" claim (at most 5 g) is contradicted by the lab's 50.7 g total sugars.\n- Point 5: the front's \"Sugar free\" claim (at most 0.5 g) is contradicted by the lab's 50.7 g total sugars.\n- Point 5: the front's \"Low sodium\" claim (at most 120 mg) is contradicted by the lab's 49 mg sodium.\n- Point 5: the front's \"High protein\" claim (at least 10.8 g) is contradicted by the lab's 10 g protein.\n- Point 6: the front's \"Made with ghee\" is contradicted by the ingredients, which list \"Ghee (22%)\"."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J35.jpg",
+  "run": 5,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK\n- Point 3 fails: the sample was tested on 26 NOV 2026, which is *after* the best‑before date of 13 AUG 2026, so the lab report was not generated before the product's expiry.\n- Point 4 fails: the lab's energy (469 kcal) is 13.5% above the label (464 kcal), exceeding the 10% ceiling, and the lab's protein (9.7 g) is 2.3% below the label (10 g), exceeding the 10% floor.\n- Point 5 fails: the lab's total fat (23.3 g) is 9.6% above the label (24 g), exceeding the \"at most 3 g\" low‑fat claim.\n- Point 6 fails: the front states \"Made with ghee\" and the ingredients list \"Ghee (22%)\", so sugar, jaggery, honey or syrup are present.\n- Point 7 fails: the ingredients list \"Contains Milk, Nut\", so milk and nut are not declared.\n- Point 8 fails: the licence number on the packet (19921023920878) and on the licence (19921023920878) are identical, so this point does not fail."
+    }
+   ]
+  }
+ },
+ {
+  "file": "J36.jpg",
+  "run": 6,
+  "status": "done",
+  "facts": {},
+  "log": {
+   "entries": [
+    {
+     "type": "ask",
+     "title": "Checklist question",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 12 g vs label 66 g, i.e. ~81% below the 10%‑below limit) and 5 (lab energy 402 vs label 66, i.e. ~609% above the 10%‑above limit; lab sodium 95 vs label 95 mg, i.e. ~0% above the 10%‑above limit) fail."
+    }
+   ]
+  }
+ }
+]
