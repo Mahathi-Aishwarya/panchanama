@@ -155,9 +155,9 @@
      "hint": "the allergen statement, copied word for word Leave it empty if you cannot read it clearly; never guess."
     },
     {
-     "key": "sugar_note",
+     "key": "statements",
      "kind": "str",
-     "hint": "a line about naturally occurring sugars, copied word for word Leave it empty if you cannot read it clearly; never guess."
+     "hint": "every line printed between the last ingredient and the nutrition table, copied word for word, joined with ' | '. Leave it empty if you cannot read it clearly; never guess."
     },
     {
      "key": "maker_short",
@@ -193,12 +193,12 @@
    "tables": [
     {
      "key": "ingredients",
-     "hint": "one row for each ingredient after the word Ingredients, in order",
+     "hint": "one row for each ingredient after the word Ingredients, in order. A comma ends an ingredient: never put two in one row",
      "columns": [
       {
        "key": "name",
        "kind": "str",
-       "hint": "the ingredient as printed, without the percentage"
+       "hint": "one ingredient as printed, without the percentage"
       }
      ]
     }
@@ -412,7 +412,7 @@
      "severity": "flag",
      "key": "doubts",
      "label": "Points where the first reading does not fit",
-     "calc": "howmany(e3.protein < e2.protein * 0.9 - 0.3, e3.energy > e2.energy * 1.1 + 5.0, e3.sugars > e2.sugars * 1.1 + 0.3, e3.fat > e2.fat * 1.1 + 0.3, e3.saturated_fat > e2.saturated_fat * 1.1 + 0.3, e3.sodium > e2.sodium * 1.1 + 5.0, (has(e1.claims, \"low fat\", \"low in fat\") && e3.fat > 3.0), (has(e1.claims, \"low sugar\", \"low in sugar\") && e3.sugars > 5.0), (has(e1.claims, \"sugar free\", \"sugar-free\", \"zero sugar\") && e3.sugars > 0.5), (has(e1.claims, \"low sodium\", \"low in sodium\") && e3.sodium > 120.0), (has(e1.claims, \"high protein\", \"high in protein\", \"rich in protein\", \"protein rich\") && e3.protein < 10.8), abs(e2.energy - (e2.protein * 4 + e2.carbohydrate * 4 + e2.fat * 9)) > max(20.0, e2.energy * 0.08), abs(e3.energy - (e3.protein * 4 + e3.carbohydrate * 4 + e3.fat * 9)) > max(20.0, e3.energy * 0.08), e2.batch != e3.batch, digits(e2.licence_number) != digits(e4.licence_number))"
+     "calc": "howmany((e3.protein < e2.protein * 0.9 - 0.3), (e3.energy > e2.energy * 1.1 + 5.0), (e3.sugars > e2.sugars * 1.1 + 0.3), (e3.fat > e2.fat * 1.1 + 0.3), (e3.saturated_fat > e2.saturated_fat * 1.1 + 0.3), (e3.sodium > e2.sodium * 1.1 + 5.0), (has(e1.claims, \"low fat\", \"low in fat\") && e3.fat > 3.0), (has(e1.claims, \"low sugar\", \"low in sugar\") && e3.sugars > 5.0), (has(e1.claims, \"sugar free\", \"sugar-free\", \"zero sugar\") && e3.sugars > 0.5), (has(e1.claims, \"low sodium\", \"low in sodium\") && e3.sodium > 120.0), (has(e1.claims, \"high protein\", \"high in protein\", \"rich in protein\", \"protein rich\") && e3.protein < 10.8), (abs(e2.energy - (e2.protein * 4 + e2.carbohydrate * 4 + e2.fat * 9)) > max(20.0, e2.energy * 0.08)), (abs(e3.energy - (e3.protein * 4 + e3.carbohydrate * 4 + e3.fat * 9)) > max(20.0, e3.energy * 0.08)), (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0), (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e2.sugars > 0.5 && not(has(e2.statements, \"naturally occurring sugar\"))), (howmany(has(e2.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e2.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e2.allergens, \"wheat\", \"gluten\"))), (howmany(has(e2.ingredients[*].name, \"oats\", \"oat \") && not(has(e2.ingredients[*].name, \"goat\"))) > 0 && not(has(e2.allergens, \"oat\", \"gluten\"))), (howmany(has(e2.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e2.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e2.allergens, \"milk\"))), (howmany(has(e2.ingredients[*].name, \"egg\") && not(has(e2.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e2.allergens, \"egg\"))), (howmany(has(e2.ingredients[*].name, \"fish\") && not(has(e2.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e2.allergens, \"fish\"))), (howmany(has(e2.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e2.allergens, \"crustacean\"))), (howmany(has(e2.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"nut\"))), (howmany(has(e2.ingredients[*].name, \"soy\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"soy\"))), (howmany(has(e2.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e2.allergens, \"sulphite\", \"sulfite\"))), (e2.batch != e3.batch), (days(e3.analysed_on, e2.best_before) < 0), (digits(e2.licence_number) != digits(e4.licence_number)), (days(e2.made_on, e4.valid_until) < 0), (not(has(e2.maker_short, e4.holder_short) || has(e4.holder_short, e2.maker_short))))"
     },
     {
      "id": "c1_07",
@@ -423,14 +423,14 @@
      "other": "",
      "severity": "flag",
      "key": "look_again",
-     "label": "Read the figures a second time",
+     "label": "Read the pages a second time",
      "calc": "if(c1.doubts > 0 && c1.lab_here == \"ok\" && c1.lab_clear == \"ok\" && c1.back_here == \"ok\", \"yes\", \"no\")"
     }
    ]
   },
   {
    "id": "e5",
-   "title": "Read the label figures again, from the last row up",
+   "title": "Read the back of the pack again, from the bottom up",
    "after": [
     "c1"
    ],
@@ -441,6 +441,31 @@
     "list": ""
    },
    "fields": [
+    {
+     "key": "licence_number",
+     "kind": "code",
+     "hint": "the 14 digits after Lic. No., one by one Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "maker_short",
+     "kind": "str",
+     "hint": "the company after Made by, spelled letter by letter as printed, without Private Limited, Pvt Ltd or LLP Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "best_before",
+     "kind": "date",
+     "hint": "the date after Best before Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "made_on",
+     "kind": "date",
+     "hint": "the date after Mfg. date Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "batch",
+     "kind": "code",
+     "hint": "the characters after Batch No., one by one Leave it empty if you cannot read it clearly; never guess."
+    },
     {
      "key": "sodium",
      "kind": "num",
@@ -477,17 +502,29 @@
      "hint": "Energy in kcal, the number in the row 'Energy' of the per 100 g column. Copy it with its decimal point; do not work it out. Leave it empty if you cannot read it clearly; never guess."
     },
     {
-     "key": "batch",
-     "kind": "code",
-     "hint": "the characters after Batch No., one by one Leave it empty if you cannot read it clearly; never guess."
+     "key": "statements",
+     "kind": "str",
+     "hint": "every line printed between the last ingredient and the nutrition table, copied word for word, joined with ' | '. Leave it empty if you cannot read it clearly; never guess."
     },
     {
-     "key": "licence_number",
-     "kind": "code",
-     "hint": "the 14 digits after Lic. No., one by one Leave it empty if you cannot read it clearly; never guess."
+     "key": "allergens",
+     "kind": "str",
+     "hint": "the allergen statement, copied word for word Leave it empty if you cannot read it clearly; never guess."
     }
    ],
-   "tables": [],
+   "tables": [
+    {
+     "key": "ingredients",
+     "hint": "one row for each ingredient after the word Ingredients, in order. A comma ends an ingredient: never put two in one row",
+     "columns": [
+      {
+       "key": "name",
+       "kind": "str",
+       "hint": "one ingredient as printed, without the percentage"
+      }
+     ]
+    }
+   ],
    "when": {
     "block": "c1",
     "field": "look_again",
@@ -501,7 +538,7 @@
   },
   {
    "id": "e6",
-   "title": "Read the laboratory figures again, from the last row up",
+   "title": "Read the laboratory report again, from the last row up",
    "after": [
     "e5"
    ],
@@ -548,9 +585,55 @@
      "hint": "Energy in kcal, the number in the row 'Energy' of the Found per 100 g column. Copy it with its decimal point; do not work it out. Leave it empty if you cannot read it clearly; never guess."
     },
     {
+     "key": "analysed_on",
+     "kind": "date",
+     "hint": "the date after Date of analysis Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
      "key": "batch",
      "kind": "code",
      "hint": "the characters after Batch No., one by one Leave it empty if you cannot read it clearly; never guess."
+    }
+   ],
+   "tables": [],
+   "when": {
+    "block": "c1",
+    "field": "look_again",
+    "op": "equals",
+    "value": "yes"
+   },
+   "onError": {
+    "mode": "stop",
+    "retries": 5
+   }
+  },
+  {
+   "id": "e7",
+   "title": "Read the licence again, from the bottom up",
+   "after": [
+    "e6"
+   ],
+   "type": "extract",
+   "doc": "d4",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "valid_until",
+     "kind": "date",
+     "hint": "the date in the row Valid until Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "holder_short",
+     "kind": "str",
+     "hint": "the licence holder, spelled letter by letter as printed, without M/s, Private Limited, Pvt Ltd or LLP Leave it empty if you cannot read it clearly; never guess."
+    },
+    {
+     "key": "licence_number",
+     "kind": "code",
+     "hint": "the 14 digits under Licence Number, one by one Leave it empty if you cannot read it clearly; never guess."
     }
    ],
    "tables": [],
@@ -571,7 +654,8 @@
    "after": [
     "c1",
     "e5",
-    "e6"
+    "e6",
+    "e7"
    ],
    "type": "check",
    "rules": [
@@ -585,7 +669,7 @@
      "severity": "fail",
      "key": "batch",
      "label": "S1 The laboratory tested this batch",
-     "calc": "if(c1.lab_here != \"ok\" || c1.lab_clear != \"ok\" || c1.back_here != \"ok\", \"not compared\", if(c1.look_again == \"yes\", if(count(e5.batch, e6.batch) < 2, \"read by eye\", if((e2.batch != e3.batch) && (e5.batch != e6.batch), \"mismatch\", if((e2.batch != e3.batch) || (e5.batch != e6.batch), \"read by eye\", \"ok\"))), if(e2.batch != e3.batch, \"mismatch\", \"ok\")))"
+     "calc": "if(c1.lab_here != \"ok\" || c1.lab_clear != \"ok\" || c1.back_here != \"ok\", \"not compared\", if(count(e2.batch, e3.batch) < 2, \"read by eye\", if(c1.look_again == \"yes\", if(count(e5.batch, e6.batch) < 2, \"read by eye\", if((e2.batch != e3.batch) && (e5.batch != e6.batch), \"mismatch\", if((e2.batch != e3.batch) || (e5.batch != e6.batch), \"read by eye\", \"ok\"))), if(e2.batch != e3.batch, \"mismatch\", \"ok\"))))"
     },
     {
      "id": "c2_02",
@@ -597,7 +681,7 @@
      "severity": "fail",
      "key": "shelf_life",
      "label": "S2 The sample was analysed within its shelf life",
-     "calc": "if(c1.lab_here != \"ok\" || c1.lab_clear != \"ok\" || c1.back_here != \"ok\", \"not compared\", if(count(e3.analysed_on, e2.best_before) < 2, \"read by eye\", if(days(e3.analysed_on, e2.best_before) < 0, \"mismatch\", \"ok\")))"
+     "calc": "if(c1.lab_here != \"ok\" || c1.lab_clear != \"ok\" || c1.back_here != \"ok\", \"not compared\", if(count(e3.analysed_on, e2.best_before) < 2, \"read by eye\", if(c1.look_again == \"yes\", if(count(e5.best_before, e6.analysed_on) < 2, \"read by eye\", if((days(e3.analysed_on, e2.best_before) < 0) && (days(e6.analysed_on, e5.best_before) < 0), \"mismatch\", if((days(e3.analysed_on, e2.best_before) < 0) || (days(e6.analysed_on, e5.best_before) < 0), \"read by eye\", \"ok\"))), if(days(e3.analysed_on, e2.best_before) < 0, \"mismatch\", \"ok\"))))"
     },
     {
      "id": "c2_03",
@@ -765,7 +849,7 @@
      "severity": "flag",
      "key": "no_added_sugar",
      "label": "I1 No sugar in the ingredients, if 'no added sugar' is claimed (AC 6(1)(a))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0, \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0) && (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e5.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0), \"mismatch\", if((has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0) || (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e5.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0), \"read by eye\", \"ok\"))), if(has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) > 0, \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_17",
@@ -777,7 +861,7 @@
      "severity": "flag",
      "key": "natural_sugar_note",
      "label": "I2 The note on naturally occurring sugars is printed, if needed (AC 6(1)(b))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e2.sugars > 0.5 && not(has(e2.sugar_note, \"naturally occurring sugar\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e2.sugars > 0.5 && not(has(e2.statements, \"naturally occurring sugar\"))) && (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e5.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e5.sugars > 0.5 && not(has(e5.statements, \"naturally occurring sugar\"))), \"mismatch\", if((has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e2.sugars > 0.5 && not(has(e2.statements, \"naturally occurring sugar\"))) || (has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e5.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e5.sugars > 0.5 && not(has(e5.statements, \"naturally occurring sugar\"))), \"read by eye\", \"ok\"))), if(has(e1.claims, \"no added sugar\", \"without added sugar\", \"no sugar added\") && howmany(has(e2.ingredients[*].name, \"sugar\", \"jaggery\", \"honey\", \"molasses\", \"syrup\", \"glucose\", \"sucrose\", \"dextrose\", \"fructose\", \"juice concentrate\")) == 0 && e2.sugars > 0.5 && not(has(e2.statements, \"naturally occurring sugar\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_18",
@@ -801,7 +885,7 @@
      "severity": "flag",
      "key": "allergen_wheat",
      "label": "A1 Wheat is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e2.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e2.allergens, \"wheat\", \"gluten\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e2.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e2.allergens, \"wheat\", \"gluten\"))) && (howmany(has(e5.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e5.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e5.allergens, \"wheat\", \"gluten\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e2.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e2.allergens, \"wheat\", \"gluten\"))) || (howmany(has(e5.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e5.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e5.allergens, \"wheat\", \"gluten\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"wheat\", \"maida\", \"atta\", \"semolina\") && not(has(e2.ingredients[*].name, \"buckwheat\", \"wheat dextrose\"))) > 0 && not(has(e2.allergens, \"wheat\", \"gluten\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_20",
@@ -813,7 +897,7 @@
      "severity": "flag",
      "key": "allergen_oats",
      "label": "A1 Oats is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"oats\", \"oat \") && not(has(e2.ingredients[*].name, \"goat\"))) > 0 && not(has(e2.allergens, \"oat\", \"gluten\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"oats\", \"oat \") && not(has(e2.ingredients[*].name, \"goat\"))) > 0 && not(has(e2.allergens, \"oat\", \"gluten\"))) && (howmany(has(e5.ingredients[*].name, \"oats\", \"oat \") && not(has(e5.ingredients[*].name, \"goat\"))) > 0 && not(has(e5.allergens, \"oat\", \"gluten\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"oats\", \"oat \") && not(has(e2.ingredients[*].name, \"goat\"))) > 0 && not(has(e2.allergens, \"oat\", \"gluten\"))) || (howmany(has(e5.ingredients[*].name, \"oats\", \"oat \") && not(has(e5.ingredients[*].name, \"goat\"))) > 0 && not(has(e5.allergens, \"oat\", \"gluten\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"oats\", \"oat \") && not(has(e2.ingredients[*].name, \"goat\"))) > 0 && not(has(e2.allergens, \"oat\", \"gluten\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_21",
@@ -825,7 +909,7 @@
      "severity": "flag",
      "key": "allergen_milk",
      "label": "A1 Milk is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e2.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e2.allergens, \"milk\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e2.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e2.allergens, \"milk\"))) && (howmany(has(e5.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e5.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e5.allergens, \"milk\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e2.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e2.allergens, \"milk\"))) || (howmany(has(e5.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e5.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e5.allergens, \"milk\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"milk\", \"whey\", \"casein\", \"ghee\", \"paneer\", \"butter\") && not(has(e2.ingredients[*].name, \"cocoa butter\", \"peanut butter\", \"almond butter\", \"coconut milk\", \"soy milk\", \"almond milk\"))) > 0 && not(has(e2.allergens, \"milk\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_22",
@@ -837,7 +921,7 @@
      "severity": "flag",
      "key": "allergen_egg",
      "label": "A1 Egg is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"egg\") && not(has(e2.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e2.allergens, \"egg\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"egg\") && not(has(e2.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e2.allergens, \"egg\"))) && (howmany(has(e5.ingredients[*].name, \"egg\") && not(has(e5.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e5.allergens, \"egg\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"egg\") && not(has(e2.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e2.allergens, \"egg\"))) || (howmany(has(e5.ingredients[*].name, \"egg\") && not(has(e5.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e5.allergens, \"egg\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"egg\") && not(has(e2.ingredients[*].name, \"eggplant\", \"eggless\"))) > 0 && not(has(e2.allergens, \"egg\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_23",
@@ -849,7 +933,7 @@
      "severity": "flag",
      "key": "allergen_fish",
      "label": "A1 Fish is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"fish\") && not(has(e2.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e2.allergens, \"fish\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"fish\") && not(has(e2.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e2.allergens, \"fish\"))) && (howmany(has(e5.ingredients[*].name, \"fish\") && not(has(e5.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e5.allergens, \"fish\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"fish\") && not(has(e2.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e2.allergens, \"fish\"))) || (howmany(has(e5.ingredients[*].name, \"fish\") && not(has(e5.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e5.allergens, \"fish\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"fish\") && not(has(e2.ingredients[*].name, \"shellfish\", \"crayfish\"))) > 0 && not(has(e2.allergens, \"fish\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_24",
@@ -861,7 +945,7 @@
      "severity": "flag",
      "key": "allergen_crustacean",
      "label": "A1 Crustacean is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e2.allergens, \"crustacean\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e2.allergens, \"crustacean\"))) && (howmany(has(e5.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e5.allergens, \"crustacean\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e2.allergens, \"crustacean\"))) || (howmany(has(e5.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e5.allergens, \"crustacean\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"prawn\", \"shrimp\", \"crab\", \"lobster\", \"crayfish\")) > 0 && not(has(e2.allergens, \"crustacean\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_25",
@@ -873,7 +957,7 @@
      "severity": "flag",
      "key": "allergen_nut",
      "label": "A1 Nut is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"nut\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"nut\"))) && (howmany(has(e5.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e5.ingredients[*].name, \" oil\"))) > 0 && not(has(e5.allergens, \"nut\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"nut\"))) || (howmany(has(e5.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e5.ingredients[*].name, \" oil\"))) > 0 && not(has(e5.allergens, \"nut\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"peanut\", \"groundnut\", \"almond\", \"cashew\", \"walnut\", \"pistachio\", \"hazelnut\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"nut\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_26",
@@ -885,7 +969,7 @@
      "severity": "flag",
      "key": "allergen_soy",
      "label": "A1 Soy is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"soy\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"soy\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"soy\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"soy\"))) && (howmany(has(e5.ingredients[*].name, \"soy\") && not(has(e5.ingredients[*].name, \" oil\"))) > 0 && not(has(e5.allergens, \"soy\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"soy\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"soy\"))) || (howmany(has(e5.ingredients[*].name, \"soy\") && not(has(e5.ingredients[*].name, \" oil\"))) > 0 && not(has(e5.allergens, \"soy\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"soy\") && not(has(e2.ingredients[*].name, \" oil\"))) > 0 && not(has(e2.allergens, \"soy\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_27",
@@ -897,7 +981,7 @@
      "severity": "flag",
      "key": "allergen_sulphite",
      "label": "A1 Sulphite is declared, if it is an ingredient (LD 5(14))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(howmany(has(e2.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e2.allergens, \"sulphite\", \"sulfite\")), \"mismatch\", \"ok\"))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(c1.look_again == \"yes\", if(count(e5.ingredients[*].name) == 0, \"read by eye\", if((howmany(has(e2.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e2.allergens, \"sulphite\", \"sulfite\"))) && (howmany(has(e5.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e5.allergens, \"sulphite\", \"sulfite\"))), \"mismatch\", if((howmany(has(e2.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e2.allergens, \"sulphite\", \"sulfite\"))) || (howmany(has(e5.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e5.allergens, \"sulphite\", \"sulfite\"))), \"read by eye\", \"ok\"))), if(howmany(has(e2.ingredients[*].name, \"sulphite\", \"sulfite\")) > 0 && not(has(e2.allergens, \"sulphite\", \"sulfite\")), \"mismatch\", \"ok\")))"
     },
     {
      "id": "c2_28",
@@ -909,7 +993,7 @@
      "severity": "flag",
      "key": "licence_number",
      "label": "L1 The licence number on the packet is the one on the licence (LD 5(7))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.licence_number, e4.licence_number) < 2, \"read by eye\", if(c1.look_again == \"yes\", if(count(e5.licence_number) < 1, \"read by eye\", if((digits(e2.licence_number) != digits(e4.licence_number)) && (digits(e5.licence_number) != digits(e4.licence_number)), \"mismatch\", if((digits(e2.licence_number) != digits(e4.licence_number)) || (digits(e5.licence_number) != digits(e4.licence_number)), \"read by eye\", \"ok\"))), if(digits(e2.licence_number) != digits(e4.licence_number), \"mismatch\", \"ok\"))))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.licence_number, e4.licence_number) < 2, \"read by eye\", if(c1.look_again == \"yes\", if(count(e5.licence_number, e7.licence_number) < 2, \"read by eye\", if((digits(e2.licence_number) != digits(e4.licence_number)) && (digits(e5.licence_number) != digits(e7.licence_number)), \"mismatch\", if((digits(e2.licence_number) != digits(e4.licence_number)) || (digits(e5.licence_number) != digits(e7.licence_number)), \"read by eye\", \"ok\"))), if(digits(e2.licence_number) != digits(e4.licence_number), \"mismatch\", \"ok\"))))"
     },
     {
      "id": "c2_29",
@@ -921,7 +1005,7 @@
      "severity": "flag",
      "key": "licence_holder",
      "label": "L2 The licence belongs to the maker (LD 5(7))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.maker_short, e4.holder_short) < 2, \"read by eye\", if(has(e2.maker_short, e4.holder_short) || has(e4.holder_short, e2.maker_short), \"ok\", \"mismatch\")))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.maker_short, e4.holder_short) < 2, \"read by eye\", if(has(e2.maker_short, e4.holder_short) || has(e4.holder_short, e2.maker_short) || has(e2.maker_short, e7.holder_short) || has(e7.holder_short, e2.maker_short) || has(e5.maker_short, e4.holder_short) || has(e4.holder_short, e5.maker_short) || has(e5.maker_short, e7.holder_short) || has(e7.holder_short, e5.maker_short), \"ok\", if(count(e5.maker_short, e7.holder_short) < 2, \"read by eye\", \"mismatch\"))))"
     },
     {
      "id": "c2_30",
@@ -933,7 +1017,7 @@
      "severity": "flag",
      "key": "licence_valid",
      "label": "L3 The licence was valid when the packet was made (LD 5(7))",
-     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.made_on, e4.valid_until) < 2, \"read by eye\", if(days(e2.made_on, e4.valid_until) < 0, \"mismatch\", \"ok\")))"
+     "calc": "if(c2.paper_problems > 0, \"not compared\", if(count(e2.made_on, e4.valid_until) < 2, \"read by eye\", if(c1.look_again == \"yes\", if(count(e5.made_on, e7.valid_until) < 2, \"read by eye\", if((days(e2.made_on, e4.valid_until) < 0) && (days(e5.made_on, e7.valid_until) < 0), \"mismatch\", if((days(e2.made_on, e4.valid_until) < 0) || (days(e5.made_on, e7.valid_until) < 0), \"read by eye\", \"ok\"))), if(days(e2.made_on, e4.valid_until) < 0, \"mismatch\", \"ok\"))))"
     },
     {
      "id": "c2_31",

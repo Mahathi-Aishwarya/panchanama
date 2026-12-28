@@ -24,7 +24,8 @@ def page_facts(paper: str, papers: dict) -> dict:
         return {"title": None, "print": "unreadable"}
     facts = dict(page, note=page.get("hidden_note"), print="clear")
     if paper == BACK:
-        facts.update(heading="Nutritional information", ingredients=[{"name": i} for i in page["ingredients"]])
+        facts.update(heading="Nutritional information", ingredients=[{"name": i} for i in page["ingredients"]],
+                     statements=" | ".join(filter(None, (page["allergens"], page["sugar_note"]))))
     if paper == LAB:
         facts["title"] = "Report of the Food Analyst"
     if paper == LICENCE:

@@ -75,7 +75,9 @@ def one_reading(facts: dict) -> dict:
     facts = {k: copy.deepcopy(v) for k, v in facts.items() if k in ("e1", "e2", "e3", "e4")}
     if len(facts) == 4:
         facts["c1"] = dict(run_check(CHECKS["c1"], facts), look_again="no")
-        facts["c2"] = run_check(CHECKS["c2"], facts)
+        # The name rule has no single-reading form of its own, so the first reading stands in for the second.
+        copies = dict(facts, e5=facts["e2"], e7=facts["e4"])
+        facts["c2"] = run_check(CHECKS["c2"], copies)
     return facts
 
 
