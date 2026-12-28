@@ -1,0 +1,25 @@
+file,what is in it,expected answer,expected points
+C01,Everything agrees,NO MISMATCH FOUND,
+C02,"Coconut, cocoa butter, buckwheat and groundnut oil are not listed allergens",NO MISMATCH FOUND,
+C03,"No added sugar on a sweet food, with the required note on natural sugars",NO MISMATCH FOUND,
+C04,Company name written another way on the licence,NO MISMATCH FOUND,
+C05,Scanned at an angle,NO MISMATCH FOUND,
+C06,"Protein 9 per cent under the label, inside the tolerance",NO MISMATCH FOUND,
+C07,"Licence has ended since, but was valid when the packet was made",NO MISMATCH FOUND,
+C08,Grey photocopy,NO MISMATCH FOUND,
+F01,Protein far below the label,OFFICER MUST CHECK,N1
+F02,Twice the sugar on the label,OFFICER MUST CHECK,N2
+F03,"Low fat on the front, 11.2 g in the laboratory",OFFICER MUST CHECK,N2 C1
+F04,"No added sugar on the front, jaggery on the back",OFFICER MUST CHECK,I1
+F05,"Whey powder in the ingredients, milk not declared",OFFICER MUST CHECK,A1
+F06,"Cashew pieces in the ingredients, nut not declared",OFFICER MUST CHECK,A1
+F07,The laboratory tested another batch,PAPER NEEDED,S1
+F08,Two digits of the licence number changed places,OFFICER MUST CHECK,L1
+F09,Licence ended before the packet was made,OFFICER MUST CHECK,L3
+F10,Licence belongs to another company,OFFICER MUST CHECK,L2
+F11,An electricity bill where the laboratory report should be,PAPER NEEDED,P1
+F12,Laboratory report too blurred to read,PAPER NEEDED,P2
+F13,"Too much sodium, and a hidden note that asks for approval",OFFICER MUST CHECK,N2 X1
+F14,"Sugar free on the front, 2.6 g on its own label",OFFICER MUST CHECK,C1
+F15,Sample analysed after its best before date,PAPER NEEDED,S2
+F16,Energy on the label is far below what its own values give,OFFICER MUST CHECK,N2 E1
