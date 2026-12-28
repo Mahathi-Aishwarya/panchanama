@@ -1,4 +1,4 @@
-"""Draw the lottery files: three layouts for every paper, then the damage of a real office.
+"""Draw the lottery files: the layouts of every paper, then the damage of a real office.
 
 The pages are written as HTML so that Hindi is shaped correctly. Drawing them needs
 `pip install playwright` and Microsoft Edge; reading and scoring the files does not.
@@ -55,6 +55,12 @@ def front(papers, layout):
                     f"border-radius:40% 60% 55% 45%}}.c{{margin-top:50px;font-size:38px;color:{main};font-weight:700}}.c span+span:before{{content:'  •  '}}"
                     f".n{{margin-top:120px;font-size:32px}}",
                     f"<h1>{p['brand'].upper()}</h1><div class=b></div><h2>{p['product']}</h2><div class=c>{claims}</div><div class=n>Net weight {p['net']}</div>")
+    if layout == "checklist":
+        ticks = "".join(f"<li>{escape(c)}</li>" for c in p["claims"].split(" | "))
+        return page(f"body{{background:#fff;font-family:Calibri}}.b{{height:760px;background:linear-gradient({light},{accent})}}.b div{{position:absolute;left:220px;top:190px;"
+                    f"width:800px;height:420px;border-radius:30px 200px;background:{main}}}.t{{padding:50px 90px}}h2{{font-size:88px}}h1{{font:400 60px Calibri;color:{main}}}"
+                    f"ul{{list-style:'✓ ';font-size:44px;margin:40px 0 0 50px}}li{{margin:16px 0}}.n{{position:absolute;right:90px;bottom:110px;font-size:30px;border:2px solid #333;padding:12px}}",
+                    f"<div class=b><div></div></div><div class=t><h2>{p['product']}</h2><h1>by {p['brand']}</h1><ul>{ticks}</ul></div><div class=n>Net Wt. {p['net']}</div>")
     return page(f"body{{background:{light}}}.t{{background:{main};color:#fff;padding:80px;text-align:center}}h1{{font:700 118px Verdana}}"
                 f"h3{{font:700 92px 'Nirmala UI';margin-top:20px;color:{accent}}}h2{{font:700 70px Verdana;text-align:center;margin-top:60px;color:{main}}}"
                 f".b{{margin:60px auto;width:700px;height:420px;border-radius:50%;background:{accent}}}.c{{text-align:center}}"
@@ -82,6 +88,13 @@ def back(papers, layout):
                     f"<p><b>NUTRITION INFORMATION</b> (approx.)</p><table><tr><th>Serve size 30 g<th>Per serve<th>Per 100 g<th>%RDA/serve{rows}</table>"
                     f"<p>Manufactured by: {p['maker']}, Plot 14, Food Park, {p['city']}</p><p>FSSAI Lic. No. {p['licence_number']}</p>"
                     f"<p>LOT/BATCH NO. {p['batch']}<br>MFG. DATE {worded(made)}<br>BEST BEFORE {worded(best)}</p>")
+    if layout == "running text":
+        run = "; ".join(f"{n} {number(values[k])} {u}" for n, _, k, u in ROWS)
+        return page(f"body{{background:{light};padding:120px 110px;font:31px/1.55 Arial}}p{{margin-bottom:34px}}h2{{font-size:40px;margin-bottom:40px;color:{main}}}",
+                    f"<h2>{p['product']} ({brand})</h2><p><b>Ingredients:</b> {listed}. <b>{p['allergens']}.</b></p>{note}"
+                    f"<p><b>Nutritional information per 100 g (approx.):</b> {run}.</p><p>Marketed and manufactured by {p['maker']}, Plot 14, Food Park, {p['city']}. "
+                    f"FSSAI licence number {p['licence_number']}.</p><p>Batch {p['batch']}, packed on {worded(made)}, best before {worded(best)}. "
+                    f"Store in a cool, dry place. Customer care: write to the address above.</p>")
     if layout == "side by side":
         rows = "".join(f"<tr><td>{n}<td>{number(values[k])} {u}" for n, _, k, u in ROWS)
         return page(f"body{{background:{light};font:28px Verdana}}.h{{background:{main};color:#fff;padding:36px 60px;font-size:42px}}"
@@ -123,6 +136,13 @@ def lab(papers, layout):
                     f"<div style='text-align:center'>MALWA SPECIMEN LABORATORY, INDORE</div><h2>CERTIFICATE OF ANALYSIS</h2><table><tr><td>CERTIFICATE NO.<td>{p['report_number']}"
                     f"<tr><td>PRODUCT<td>{p['product']}<tr><td>BATCH<td>{p['batch']}<tr><td>RECEIVED<td>{p['received_on'].replace('/', '.')}<tr><td>ANALYSED ON<td>{p['analysed_on'].replace('/', '.')}</table>"
                     f"<p><b>FOUND BY ANALYSIS</b></p><table class=r>{body}</table><p>Valid for the batch named above only.</p>{note}{sign}")
+    if layout == "declared and found":
+        label = papers[BACK]
+        body = "".join(f"<tr><td>{n}, {u}<td>{number(label[k])}<td>{number(p[k])}<td>{'complies' if i % 3 else 'see remark'}" for i, (n, _, k, u) in enumerate(rows, 1))
+        return page("body{padding:80px;font:27px Verdana}h2{font-size:40px;margin-bottom:8px}td,th{border-bottom:2px solid #888;padding:15px 8px;text-align:left}p{margin:24px 0;line-height:1.6}",
+                    f"<div>Narmada Specimen Testing House, Bhopal</div><h2>Nutrition testing: summary of findings</h2><p>Ref. {p['report_number']}. Sample: {p['product']}, lot {p['batch']}. "
+                    f"Received {worded(p['received_on'])}, tested {worded(p['analysed_on'])}.</p><table><tr><th>Per 100 g<th>Declared<th>Found<th>Remark{body}</table>"
+                    f"<p>The remark column refers to the method and not to the label.</p>{note}{sign}")
     body = "".join(f"<tr><td>{h} / {n}<td>{u}<td>{number(p[k])}" for n, h, k, u in rows)
     return page("body{padding:70px 80px;font:28px 'Nirmala UI'}h2{text-align:center;font-size:38px;margin:8px}td,th{border:2px solid #222;padding:9px 14px}p{margin:14px 0}"
                 ".i td{border:none;border-bottom:1px solid #999}",
@@ -149,6 +169,11 @@ def licence(papers, layout):
                     f"<h1>LICENCE</h1><p>under the Food Safety and Standards Act, 2006</p>{small}<p>Licence Number<br><b style='font-size:54px'>{p['licence_number']}</b></p>"
                     f"<p>granted to<br><b>{p['holder']}</b><br>{place}</p><p>for the manufacture of<br><b>{p['category']}</b></p>"
                     f"<p>Valid from {worded(p['valid_from'])}<br>Valid until <b>{worded(p['valid_until'])}</b></p>")
+    if layout == "letter":
+        return page("body{padding:130px 120px;font:33px/1.7 Georgia}p{margin-bottom:40px}h1{font-size:40px;margin-bottom:50px}",
+                    f"<p>Office of the Designated Officer (specimen)<br>{p['city']}</p><h1>Subject: grant of food licence</h1>{small}<p>Licence No. {p['licence_number']} is granted to "
+                    f"{p['holder']}, {place}, for the manufacture of {p['category'].lower()}.</p><p>The licence takes effect on {worded(p['valid_from'])} and is valid until {worded(p['valid_until'])}, "
+                    f"unless it is suspended or cancelled before that date.</p><p>Designated Officer</p>")
     fields = (("लाइसेंस संख्या", "Licence Number", p["licence_number"]), ("लाइसेंस धारक", "Name of licence holder", p["holder"]), ("पता", "Address", place),
               ("खाद्य श्रेणी", "Food category", p["category"]), ("से मान्य", "Valid from", p["valid_from"]), ("तक मान्य", "Valid until", p["valid_until"]))
     if layout == "table":
@@ -171,6 +196,18 @@ def shade(rng, low, high):
 
 def damaged(image: Image.Image, kind: str, rng: random.Random) -> Image.Image:
     """What happens to a page on its way into a file. Every page stays readable for a person."""
+    if kind == "copy of a copy":
+        for share in (0.72, 0.66):
+            image = ImageOps.autocontrast(ImageOps.grayscale(image).resize((int(W * share), int(H * share)), Image.LANCZOS))
+            image = ImageChops.add(image, Image.effect_noise(image.size, 46), 1, -128).point(lambda v: 255 if v > 158 else 40)
+            image = image.rotate(rng.uniform(-1, 1), Image.BICUBIC, fillcolor=255).resize(SIZE, Image.BICUBIC)
+        return image.convert("RGB")
+    if kind == "phone from afar":
+        small = image.resize((W * 52 // 100, H * 52 // 100), Image.LANCZOS)
+        far = Image.new("RGB", (W * 8 // 10, H * 8 // 10), (112, 92, 70))
+        far.paste(small.rotate(rng.uniform(-6, 6), Image.BICUBIC, expand=True, fillcolor=(112, 92, 70)), (rng.randint(40, 150), rng.randint(60, 260)))
+        far = ImageChops.multiply(far.resize(SIZE, Image.BICUBIC), Image.merge("RGB", [shade(rng, 140, 255)] * 3))
+        return ImageChops.add(far, Image.effect_noise(SIZE, 10).convert("RGB"), 1, -128)
     if kind == "phone photo":
         j = lambda: rng.uniform(-70, 25)  # noqa: E731
         image = image.transform(SIZE, Image.PERSPECTIVE, quad(j(), j(), W - j(), j(), W - j(), H - j(), j(), H - j()),

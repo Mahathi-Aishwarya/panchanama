@@ -22,7 +22,7 @@ from panchnama.rules import BACK, LAB, LICENCE
 from panchnama.simulate import perfect_reader, run
 
 TEXTS = {"e2": (BACK, ("batch", "licence_number")), "e3": (LAB, ("batch",)), "e4": (LICENCE, ("licence_number",))}
-RAN_WITH = {"2": "panchnama_v1.json"}  # the version that was frozen when the round was run
+RAN_WITH = {"2": "panchnama_v1.json", "3": "panchnama.json"}  # the version that was frozen when the round was run
 DATES = {"e2": (BACK, ("made_on", "best_before")), "e3": (LAB, ("analysed_on",)), "e4": (LICENCE, ("valid_until",))}
 
 
