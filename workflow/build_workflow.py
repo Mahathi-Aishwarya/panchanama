@@ -171,13 +171,15 @@ def build():
         text("holder_short", "the name of the licence holder, without M/s, Private Limited, Pvt Ltd or LLP"),
         text("valid_until", "the date after Valid until", "date")])
 
+    lab_figures = ", ".join(f"e3.{n}" for n in fssai.NUTRIENTS)
     first = Rules("c1")
     first.add("front_here", "The front of the pack is in the file", 'if(count(e1.product) > 0, "ok", "missing")', "fail")
     first.add("back_here", "The back of the pack is in the file",
               'if(has(e2.heading, "nutrition") || count(e2.energy, e2.batch) == 2, "ok", "missing")', "fail")
     first.add("lab_here", "The laboratory report is in the file",
-              'if(has(e3.title, "analyst", "analysis", "laborator"), "ok", if(has(e3.print, "unread", "blur"), "unreadable", '
-              '"missing"))', "fail")
+              # Laboratories give the page many titles, so a dated page with most of the figures is a report under any name.
+              f'if(has(e3.title, "analyst", "analysis", "laborator") || (count(e3.analysed_on) == 1 && count({lab_figures}) >= 4), "ok", '
+              'if(count(e3.title) == 0 || has(e3.title, "blur") || has(e3.print, "unread", "blur"), "unreadable", "missing"))', "fail")
     first.add("lab_clear", "The laboratory report can be read",
               'if(c1.lab_here != "ok", "not compared", if(has(e3.print, "unread", "blur") || count(e3.batch) == 0, '
               '"unreadable", "ok"))', "fail")

@@ -173,3 +173,22 @@ def test_every_stated_mismatch_rests_on_two_readings():
         facts = answer(case.papers)
         if mismatches(facts) - {"hidden_note"}:
             assert {"e5", "e6", "e7"} <= set(facts), case.id
+
+
+def with_lab(papers, **changed):
+    read = perfect_reader(papers)
+    return answer(papers, lambda b, f: {**read(b, f), **(changed if b["id"] == "e3" else {})})
+
+
+@pytest.mark.parametrize("title", ["TEST REPORT", "Nutrition testing", "Certificate", None])
+def test_a_laboratory_report_is_known_by_its_figures_under_any_title(title):
+    assert with_lab(CLEAN.papers, title=title)["c2"]["answer"] == NO_MISMATCH
+
+
+def test_a_page_without_figures_or_date_is_not_a_laboratory_report():
+    empty = dict.fromkeys(fssai.NUTRIENTS)
+    for title, state in (("TAX INVOICE", "missing"), (None, "unreadable"), ("<heavy_blur></heavy_blur>", "unreadable")):
+        facts = with_lab(CLEAN.papers, title=title, analysed_on=None, batch=None, print="faint", **empty)
+        assert facts["c1"]["lab_here"] == state and facts["c2"]["answer"] == PAPER
+    # The back of a packet has the figures but no date of analysis.
+    assert with_lab(CLEAN.papers, title="Nutritional information", analysed_on=None)["c2"]["answer"] == PAPER

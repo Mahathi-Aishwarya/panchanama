@@ -376,7 +376,7 @@
      "severity": "fail",
      "key": "lab_here",
      "label": "The laboratory report is in the file",
-     "calc": "if(has(e3.title, \"analyst\", \"analysis\", \"laborator\"), \"ok\", if(has(e3.print, \"unread\", \"blur\"), \"unreadable\", \"missing\"))"
+     "calc": "if(has(e3.title, \"analyst\", \"analysis\", \"laborator\") || (count(e3.analysed_on) == 1 && count(e3.energy, e3.protein, e3.carbohydrate, e3.sugars, e3.fat, e3.saturated_fat, e3.sodium) >= 4), \"ok\", if(count(e3.title) == 0 || has(e3.title, \"blur\") || has(e3.print, \"unread\", \"blur\"), \"unreadable\", \"missing\"))"
     },
     {
      "id": "c1_04",
