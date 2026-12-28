@@ -24,14 +24,23 @@ from panchnama.simulate import perfect_reader, run
 
 ROOT = Path(__file__).resolve().parent
 RAW, REPORT, README = ROOT / "results" / "raw", ROOT / "results" / "RESULTS.md", ROOT / "README.md"
-WORKFLOW = json.loads((ROOT / "workflow" / "panchnama.json").read_text(encoding="utf-8"))
-CHECKS = {b["id"]: b for b in WORKFLOW["blocks"] if b["type"] == "check"}
+WORKFLOW, CHECKS = {}, {}
 NO_ANSWER = "NO CLEAR ANSWER"
+
+
+def use_workflow(name: str) -> None:
+    """Runs are scored with the version of the workflow that made them."""
+    global WORKFLOW, CHECKS
+    WORKFLOW = json.loads((ROOT / "workflow" / name).read_text(encoding="utf-8"))
+    CHECKS = {b["id"]: b for b in WORKFLOW["blocks"] if b["type"] == "check"}
+
+
+use_workflow("panchnama_v1.json")
 
 
 def which_case(record: dict):
     """By file name; if the export does not carry one, by the licence number that was read."""
-    name = re.search(r"\b([CF]\d\d)\b", json.dumps([record.get("file"), record.get("run")]))
+    name = re.search(r"\b([A-Z]\d\d)\b", json.dumps([record.get("file"), record.get("run")]))
     if name:
         return next((c for c in CASES if c.id == name[1]), None)
     facts = record.get("facts") or {}
