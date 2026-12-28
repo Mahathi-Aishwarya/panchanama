@@ -1,0 +1,1130 @@
+[
+ {
+  "run": 1,
+  "file": "C01.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C01.jpg",
+   "startedAt": 1798467739656,
+   "endedAt": 1798467743363,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467739656,
+     "end": 1798467741904,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467741904,
+     "end": 1798467743363,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report FA/2026/4113, and licence 19913026001137) carry the same batch TA26037, the same net quantity of 200 g, and the same licence number, so no discrepancy was found.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "C02.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C02.jpg",
+   "startedAt": 1798467739657,
+   "endedAt": 1798467743540,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467739657,
+     "end": 1798467741885,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467741885,
+     "end": 1798467743540,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back of the packet (batch DH26074, Mfg. 12/08/2026, best before 11/02/2027) matches the lab report (batch DH26074, analysis 12/11/2026) and the licence (Licence No. 19914026002274, holder Dhan yaro Mills Private Limited), and the front's net quantity (350 g) is consistent with the 30 g serve size.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "C03.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C03.jpg",
+   "startedAt": 1798467743363,
+   "endedAt": 1798467746499,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467743363,
+     "end": 1798467744766,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467744766,
+     "end": 1798467746499,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the licence holder (Phalvira Naturals Private Limited) matches the maker on the back, the batch number PH26111 is identical on the back and in the lab report, and the analysis dates (receipt 02/11/2026, analysis 12/11/2026) fall within the licence validity window (01/04/2024–31/03/2029).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "C04.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C04.jpg",
+   "startedAt": 1798467743540,
+   "endedAt": 1798467746454,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467743540,
+     "end": 1798467745159,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467745159,
+     "end": 1798467746454,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report, and licence) consistently reference the same product (Oorjaan Peanut Protein Bar, batch 0026148) and the same licence number (19916026004548), with no conflicting values or sample identifiers.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 5,
+  "file": "C05.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C05.jpg",
+   "startedAt": 1798467746455,
+   "endedAt": 1798467748788,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467746455,
+     "end": 1798467747597,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467747597,
+     "end": 1798467748788,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (packet front, back, lab report, and licence) consistently reference Batch No. NU26185, the same product (Roasted Chana), and the same licence number (19917026005685) for Nutrivalli Agro Private Limited.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 6,
+  "file": "C06.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C06.jpg",
+   "startedAt": 1798467746499,
+   "endedAt": 1798467748936,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467746499,
+     "end": 1798467747689,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467747689,
+     "end": 1798467748936,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back label's batch 0026222 matches the lab report's batch 0026222, the licence holder Oorjaan Nutrition LLP matches the label's maker, and the licence number 19918026006822 matches the label's licence number.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 7,
+  "file": "C07.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C07.jpg",
+   "startedAt": 1798467748788,
+   "endedAt": 1798467751848,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467748788,
+     "end": 1798467750204,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467750204,
+     "end": 1798467751848,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the licence holder (Millorika Bakers Private Limited) matches the \"Made by\" line, the licence number (19919026007959) matches the packet's \"Lic. No.\", the sample batch (MI26259) is identical on the packet and the lab report, and the analysis dates (receipt 02/11/2026, analysis 12/11/2026) fall within the licence validity window (01/10/2021–30/09/2026).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 8,
+  "file": "C08.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C08.jpg",
+   "startedAt": 1798467748936,
+   "endedAt": 1798467751940,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467748936,
+     "end": 1798467750197,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467750197,
+     "end": 1798467751940,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back label (batch KE26296, Mfg. 12/08/2026, best before 11/02/2027) matches the licence holder (Kesavik Kitchens Private Limited, same address and licence no. 19920026008096), and the lab report (FA/2026/4284, batch KE26296, analysis 12/11/2026) reports the same values as the label (e.g. Energy 336 kcal, Protein 9 g, Sodium 2400 mg).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 9,
+  "file": "F01.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F01.jpg",
+   "startedAt": 1798467751849,
+   "endedAt": 1798467754186,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467751849,
+     "end": 1798467752782,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467752782,
+     "end": 1798467754186,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report, and licence) consistently reference the same product (Oorjaan Peanut Protein Bar, Batch 0026333, Licence No. 19912026009233) and the same analysis dates (receipt 02/11/2026, analysis 12/11/2026), so no discrepancy was found.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 10,
+  "file": "F02.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F02.jpg",
+   "startedAt": 1798467751940,
+   "endedAt": 1798467754434,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467751940,
+     "end": 1798467752827,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467752827,
+     "end": 1798467754434,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back of the packet lists the same batch (TA26370), Mfg. date (12/08/2026) and best-before (11/02/2027) as the lab report (received 02/11/2026, analysed 12/11/2026), and the licence holder (Tamarva Foods Private Limited) matches the maker on the packet and the licence number (19913026010370) is consistent across all three.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 11,
+  "file": "F03.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F03.jpg",
+   "startedAt": 1798467754187,
+   "endedAt": 1798467757123,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467754187,
+     "end": 1798467755653,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467755653,
+     "end": 1798467757123,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the packet's batch (CR26407) matches the lab report (CR26487) and the licence holder (Crunchapati Snacks Private Limited), the licence number (19914026011507) matches the packet, and the analysis dates (02/11/2026–12/11/2026) fall within the licence validity (01/04/2024–31/03/2029).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 12,
+  "file": "F04.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F04.jpg",
+   "startedAt": 1798467754434,
+   "endedAt": 1798467756833,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467754434,
+     "end": 1798467755342,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467755342,
+     "end": 1798467756833,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back of the packet lists the same batch (PH26444), Mfg. date (12/08/2026) and best-before (11/02/2027) as the lab report (received 02/11/2026, analysed 12/11/2026), and the licence holder (Phalvira Naturals Private Limited) matches the maker on the packet and licence.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 1,
+  "file": "F05.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F05.jpg",
+   "startedAt": 1798467781109,
+   "endedAt": 1798467784542,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467781109,
+     "end": 1798467783024,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467783024,
+     "end": 1798467784542,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back label's batch (CR26481), Mfg. date (12/08/2026), and best-before (11/02/2027) match the lab report's batch and analysis date (12/11/2026), and the licence holder (Crunchapati Snacks Private Limited) and licence number (19916026013781) match the label and licence.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "F06.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F06.jpg",
+   "startedAt": 1798467781110,
+   "endedAt": 1798467784960,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467781110,
+     "end": 1798467782975,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467782975,
+     "end": 1798467784960,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back of the packet (batch DH26518, Mfg. 12/08/2026, best before 11/02/2027) matches the licence holder (Dhanyaro Mills Private Limited, licence 19917026014918) and the lab report (FA/2026/4282, batch DH26518, analysis 12/11/2026), and the lab values (e.g. Energy 497 kcal, Protein 8.7 g, Carbohydrate 61.2 g, Total fat 23.5 g, Saturated fat 14.6 g, Sodium 91 mg) are consistent with the packet's nutrition table.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "F07.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F07.jpg",
+   "startedAt": 1798467784543,
+   "endedAt": 1798467788131,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467784543,
+     "end": 1798467786525,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467786525,
+     "end": 1798467788131,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report FA/2026/4295, and licence 19918026015055) refer to the same Oorjaan Peanut Protein Bar batch 0025871, and the lab values (e.g. 15.1 g protein, 410 kcal, 49 g carbs, 13.7 g fat, 4.2 g sat fat, 173 mg sodium) are consistent with the label's per‑100 g figures.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "F08.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F08.jpg",
+   "startedAt": 1798467784960,
+   "endedAt": 1798467788023,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467784960,
+     "end": 1798467786585,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467786585,
+     "end": 1798467788023,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back label's batch (KE26592), Mfg. date (12/08/2026), and best-before (11/02/2027) match the lab report's batch and analysis date (12/11/2026), and the licence holder (Kesavik Kitchens Private Limited) and licence number (19919026016192) match the label and licence.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 5,
+  "file": "F09.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F09.jpg",
+   "startedAt": 1798467788023,
+   "endedAt": 1798467790421,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467788023,
+     "end": 1798467789134,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467789134,
+     "end": 1798467790421,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report FA/2026/4321, and licence 19920026017329) carry the same batch number MI26629, the same licence number, and the same net quantity of 180 g, so no discrepancy was found.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 6,
+  "file": "F10.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F10.jpg",
+   "startedAt": 1798467788131,
+   "endedAt": 1798467790710,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467788131,
+     "end": 1798467789205,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467789205,
+     "end": 1798467790710,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree on the same product (Roasted Chana, batch NU26666, licence 19912026018466) and the lab values (Energy 370 kcal, Protein 19.4 g, Carbohydrate 59.2 g, Total fat 5.9 g, Saturated fat 1 g, Sodium 86 mg) match the label's per‑100 g figures, so no discrepancy was found.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 7,
+  "file": "F11.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F11.jpg",
+   "startedAt": 1798467790421,
+   "endedAt": 1798467792712,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467790421,
+     "end": 1798467791484,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467791484,
+     "end": 1798467792712,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, electricity bill, and food licence) consistently reference the same manufacturer, Tamarva Foods Private Limited, and the same licence number (19913026019603), with no conflicting details.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 8,
+  "file": "F12.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F12.jpg",
+   "startedAt": 1798467790710,
+   "endedAt": 1798467793061,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467790710,
+     "end": 1798467791746,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467791746,
+     "end": 1798467793061,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nThe front/back label, the lab report, and the licence all reference the same product (Phalvira Date and Almond Bites, batch PH26740, licence 19914026020740, Jodhpur), so no discrepancy was found.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 1,
+  "file": "F13.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F13.jpg",
+   "startedAt": 1798467836726,
+   "endedAt": 1798467840160,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467836726,
+     "end": 1798467838762,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467838762,
+     "end": 1798467840159,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back label's batch (KE26777) matches the lab report's batch, the lab's sodium (3650 mg) matches the label's sodium (2400 mg) per 100 g, and the licence number (19915026021877) is identical on both the label and the licence.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "F14.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F14.jpg",
+   "startedAt": 1798467836728,
+   "endedAt": 1798467840011,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467836728,
+     "end": 1798467838504,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467838504,
+     "end": 1798467840011,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents (front label, back label, lab report, and licence) consistently reference the same product (Millorika Sugar Free Oat Cookies, Batch MI26814) and the same licence number (19916026022014), with no conflicting details.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "F15.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F15.jpg",
+   "startedAt": 1798467840011,
+   "endedAt": 1798467843031,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467840011,
+     "end": 1798467841323,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467841323,
+     "end": 1798467843031,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the back panel's batch NU26851, Mfg. date 10/04/2026 and best-before 09/10/2026 match the lab report's batch NU26851 and dates 02/11/2026–12/11/2026, and the licence number 19917026023151 is identical on both the back panel and the licence.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "F16.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F16.jpg",
+   "startedAt": 1798467840160,
+   "endedAt": 1798467843190,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467840160,
+     "end": 1798467841753,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "One question",
+     "type": "ask",
+     "start": 1798467841753,
+     "end": 1798467843190,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+     "answer": "NO MISMATCH FOUND\nAll four documents agree: the front/back label, the lab report (FA/2026/4412, batch DH26888, 02/11/2026–12/11/2026), and the licence (Lic. No. 19918026024288, holder Dhanyaro Mills Private Limited) all reference the same product, batch, and licence number, with no conflicting values.",
+     "retries": 0
+    }
+   ]
+  }
+ }
+]

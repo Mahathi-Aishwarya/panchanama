@@ -1,0 +1,1130 @@
+[
+ {
+  "run": 1,
+  "file": "C01.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C01.jpg",
+   "startedAt": 1798467865993,
+   "endedAt": 1798467870446,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467865993,
+     "end": 1798467868244,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467868244,
+     "end": 1798467870446,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 298 mg vs label 310 mg, +3.2% > 10% above) and 5 (lab protein 7.3 g vs label 7.5 g, −2.7% > 10% below; lab energy 487 vs label 482, +1.7% > 10% above; lab total fat 19.6 vs label 20, −2.0% > 10% below; lab saturated fat 9.4 vs label 9, +4.4% > 10% above; lab sodium 298 vs label 310, +3.2% > 10% above) fail the tolerance limits.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "C02.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C02.jpg",
+   "startedAt": 1798467865994,
+   "endedAt": 1798467869401,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467865994,
+     "end": 1798467867876,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467867877,
+     "end": 1798467869401,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 8.7 g vs label 9 g = 3.3% below the 10% tolerance) and 5 (lab energy 497 vs label 492 = 1.0% above the 10% tolerance; lab sodium 91 vs label 95 = 4.7% below the 10% tolerance) fail the per‑100 g tolerance checks.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "C03.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C03.jpg",
+   "startedAt": 1798467869402,
+   "endedAt": 1798467872201,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467869402,
+     "end": 1798467870838,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467870838,
+     "end": 1798467872201,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab energy 423 vs label 419, +1.2% > +10%) and 5 (lab protein 8.7 g vs label 9 g, −2.3% > −10%) fail the tolerance limits.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "C04.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C04.jpg",
+   "startedAt": 1798467870446,
+   "endedAt": 1798467872966,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467870446,
+     "end": 1798467871524,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467871524,
+     "end": 1798467872966,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 21.3 g vs label 22 g, 1.7 g / 8.1% below the 10% tolerance) and 5 (lab sodium 173 mg vs label 180 mg, 7 mg / 3.9% above the 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 5,
+  "file": "C05.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C05.jpg",
+   "startedAt": 1798467872201,
+   "endedAt": 1798467874934,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467872201,
+     "end": 1798467873579,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467873579,
+     "end": 1798467874934,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 19.4 g vs label 20 g = 2.6 % below the 10 % limit) and 5 (lab sodium 86 mg vs label 90 mg = 4.4 % below the 120 mg limit) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 6,
+  "file": "C06.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C06.jpg",
+   "startedAt": 1798467872966,
+   "endedAt": 1798467875394,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467872966,
+     "end": 1798467873872,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467873872,
+     "end": 1798467875393,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 20 g vs label 22 g = 9.1% below the 10% tolerance) and 5 (lab energy 399 vs label 406 = 1.5% above the 10% tolerance; lab sodium 173 vs label 180 = 3.3% above the 10% tolerance) fail the per‑100 g tolerance checks.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 7,
+  "file": "C07.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C07.jpg",
+   "startedAt": 1798467874934,
+   "endedAt": 1798467877502,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467874934,
+     "end": 1798467876092,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467876092,
+     "end": 1798467877502,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 269 mg vs label 280 mg, +3.6% > 10% tolerance) and 5 (lab protein 7.8 g vs label 8 g, 10.8% below the 10% floor; lab energy 464 vs label 459, +2.2% > 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 8,
+  "file": "C08.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: C08.jpg",
+   "startedAt": 1798467875394,
+   "endedAt": 1798467877890,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467875394,
+     "end": 1798467876376,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467876376,
+     "end": 1798467877890,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 2304 vs label 2400, +3.3% > 10% above) and 5 (lab protein 8.7 g vs label 9 g, 10.3% below the 10% floor; lab energy 339 vs label 336, +1.7% > 10% above) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 1,
+  "file": "F01.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F01.jpg",
+   "startedAt": 1798467905537,
+   "endedAt": 1798467908641,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467905537,
+     "end": 1798467907384,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467907384,
+     "end": 1798467908641,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 15.2 g vs label 22 g, 30.9% below the 10% tolerance) and 5 (lab sodium 173 mg vs label 180 mg, 3.3% above the 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "F02.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F02.jpg",
+   "startedAt": 1798467905538,
+   "endedAt": 1798467909005,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467905538,
+     "end": 1798467907359,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467907359,
+     "end": 1798467909005,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 7.3 g vs label 7.5 g = 2.4% below the 10% tolerance) and 5 (lab sodium 298 mg vs label 310 mg = 3.2% above the 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "F03.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F03.jpg",
+   "startedAt": 1798467908641,
+   "endedAt": 1798467910850,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467908641,
+     "end": 1798467909429,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467909430,
+     "end": 1798467910850,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 7.8 g vs label 8 g = 2.5 % below the 10 % limit) and 10 (label energy 374 kcal vs 4×8 + 4×80 + 9×2.4 = 464 kcal, a 24 % gap) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "F04.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F04.jpg",
+   "startedAt": 1798467909005,
+   "endedAt": 1798467911272,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467909005,
+     "end": 1798467910271,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467910271,
+     "end": 1798467911272,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 8.7 g vs label 9 g = 3.3% below the 10% tolerance) and 5 (lab energy 423 vs label 419 = 1.2% above the 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 5,
+  "file": "F05.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F05.jpg",
+   "startedAt": 1798467910850,
+   "endedAt": 1798467913123,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467910850,
+     "end": 1798467911697,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467911697,
+     "end": 1798467913123,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 518 mg vs label 540 mg, +3.7% > 10% above) and 5 (lab protein 7.8 g vs label 8 g, 2.5% below the 10% protein floor; lab energy 378 vs label 374, +1.3% > 10% above) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 6,
+  "file": "F06.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F06.jpg",
+   "startedAt": 1798467911273,
+   "endedAt": 1798467913869,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467911273,
+     "end": 1798467912054,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467912054,
+     "end": 1798467913868,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 8.7 g vs label 9 g = 3.3% below the 10% tolerance) and 5 (lab energy 497 vs label 492 = 1.0% above the 10% tolerance; lab total fat 23.5 vs label 24 = 1.6% above the 10% tolerance; lab saturated fat 14.6 vs label 14 = 3.6% above the 10% tolerance; lab sodium 91 vs label 95 = 4.7% below the 10% tolerance) fail the per‑100 g tolerance checks.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 7,
+  "file": "F07.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F07.jpg",
+   "startedAt": 1798467913123,
+   "endedAt": 1798467915916,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467913123,
+     "end": 1798467914192,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467914192,
+     "end": 1798467915916,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 15.1 g vs label 22 g, ~31% below the 10% tolerance) and 5 (lab energy 410 vs label 406, ~1.5% above the 10% tolerance; lab sodium 173 vs label 180, ~3% above the 10% tolerance) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 8,
+  "file": "F08.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F08.jpg",
+   "startedAt": 1798467913869,
+   "endedAt": 1798467916404,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467913869,
+     "end": 1798467914998,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467914998,
+     "end": 1798467916404,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 2304 mg vs label 2400 mg, +4.7% > 10% above) and 5 (lab protein 8.7 g vs label 9 g, 10.3% below the 10% floor; lab energy 339 vs label 336, +1.7% > 10% above) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 1,
+  "file": "F09.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F09.jpg",
+   "startedAt": 1798467959669,
+   "endedAt": 1798467963434,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467959669,
+     "end": 1798467961643,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467961643,
+     "end": 1798467963434,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 7.8 g vs label 8 g = 2.5% below the 10% tolerance) and 10 (label energy 459 kcal vs 4×7.8+4×64+9×19 = 459 kcal, but the label's 7% RDA for energy is inconsistent with its own 459 kcal and 30 g serve, so the energy claim is not supported).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 2,
+  "file": "F10.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F10.jpg",
+   "startedAt": 1798467959671,
+   "endedAt": 1798467963771,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467959671,
+     "end": 1798467961651,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467961651,
+     "end": 1798467963771,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 19.4 g vs label 20 g = 2.6 % below the 10 % limit) and 5 (lab sodium 86 mg vs label 90 mg = 4.4 % below the 120 mg limit; lab energy 370 vs label 366 = 1.9 % above the 10 % limit; lab total fat 5.9 vs label 6 g = 1.7 % above the 3 g low-fat limit; lab total sugars 4.1 vs label 4 g = 2.5 % above the 5 g low-sugar limit; lab saturated fat 1 vs label 1 g = 0 % above the 0.5 g sugar-free limit) fail the tolerance rules.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 3,
+  "file": "F11.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F11.jpg",
+   "startedAt": 1798467963434,
+   "endedAt": 1798467966085,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467963435,
+     "end": 1798467964334,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467964334,
+     "end": 1798467966085,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 7.5 g vs label 7.5 g is exactly 10% below the 8.6 g threshold, so it fails the \"may not be more than 10% below\" rule) and 5 (saturated fat 9 g exceeds the 3 g low-fat claim; sodium 310 mg exceeds the 120 mg low-sodium claim).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 4,
+  "file": "F12.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F12.jpg",
+   "startedAt": 1798467963771,
+   "endedAt": 1798467966570,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467963771,
+     "end": 1798467964865,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467964865,
+     "end": 1798467966570,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 8.7 g vs label 9 g, 10.3% below the 10% tolerance) and 10 (label energy 419 kcal vs 4×9 + 4×62 + 9×15 = 419 kcal, but the label's 6% RDA is wrong, since 419/9 ≈ 46.8% RDA).",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 5,
+  "file": "F13.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F13.jpg",
+   "startedAt": 1798467966085,
+   "endedAt": 1798467968767,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467966085,
+     "end": 1798467967402,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467967402,
+     "end": 1798467968767,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 3650 mg vs label 2400 mg, +52% > +10%) and 5 (lab protein 8.7 g vs label 9 g, −3.3% < −10%) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 6,
+  "file": "F14.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F14.jpg",
+   "startedAt": 1798467966570,
+   "endedAt": 1798467969379,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467966570,
+     "end": 1798467967670,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467967670,
+     "end": 1798467969379,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab sodium 269 mg vs label 280 mg, +3.6% > 10% above) and 5 (lab protein 7.8 g vs label 8 g, 10% below the 10.8 g high‑protein claim; lab energy 464 vs label 459, +2.2% > 10% above) fail.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 7,
+  "file": "F15.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F15.jpg",
+   "startedAt": 1798467968767,
+   "endedAt": 1798467971938,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467968767,
+     "end": 1798467969881,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467969881,
+     "end": 1798467971938,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab protein 19.4 g vs label 20 g = 2.6 % below the 10 % limit) and 5 (lab sodium 86 mg vs label 90 mg = 4.4 % below the 120 mg limit; lab energy 370 vs label 366 = 1.4 % above the 10 % limit; lab total fat 5.9 vs label 6 g = 1.7 % above the 3 g limit; lab saturated fat 1 vs label 1 g = 0 % above the 3 g limit; lab total sugars 4.1 vs label 4 g = 2.5 % above the 5 g limit) all exceed the stated tolerance, so the figures do not support the front's claims.",
+     "retries": 0
+    }
+   ]
+  }
+ },
+ {
+  "run": 8,
+  "file": "F16.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [],
+   "figures": [],
+   "tables": [],
+   "outcome": {
+    "status": "info",
+    "title": "No checks were added",
+    "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+   }
+  },
+  "facts": {},
+  "skipped": [],
+  "log": {
+   "name": "Workflow: F16.jpg",
+   "startedAt": 1798467969379,
+   "endedAt": 1798467971976,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "All four papers on one sheet",
+     "type": "document",
+     "start": 1798467969379,
+     "end": 1798467970594,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "q1",
+     "title": "Checklist question",
+     "type": "ask",
+     "start": 1798467970594,
+     "end": 1798467971976,
+     "status": "done",
+     "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+     "answer": "OFFICER MUST CHECK — points 4 (lab energy 497 vs label 392, +27% > +10%) and 5 (lab protein 8.7 vs label 9, −10% < −10%); the other checks (1, 2, 3, 6, 7, 8, 9, 10) pass.",
+     "retries": 0
+    }
+   ]
+  }
+ }
+]
