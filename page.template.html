@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panchnama: 24 inspection files</title>
+<style>
+:root{--ink:#1d2520;--soft:#5d6860;--paper:#fbfaf5;--line:#d9dbd0;--green:#23603c;--amber:#96590a;--red:#a02c22;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+header{padding:28px 32px 20px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:30px;font-weight:600}
+header p{margin:6px 0 0;max-width:70ch;color:var(--soft)}
+main{display:grid;grid-template-columns:320px 1fr}
+nav{border-right:1px solid var(--line);padding:12px;max-height:calc(100vh - 130px);overflow:auto;position:sticky;top:0}
+nav button{display:grid;grid-template-columns:40px 1fr;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;text-align:left;font:15px/1.35 inherit;font-family:inherit;color:inherit;cursor:pointer}
+nav button:hover{background:#eff0e7}
+nav button[aria-current=true]{background:var(--green);color:#fff}
+nav b{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+section{padding:22px 32px 48px;min-width:0}
+h2{margin:0 0 12px;font-size:23px;font-weight:600}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:0 0 16px}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.no{color:var(--green)}.officer{color:var(--red)}.paper{color:var(--amber)}
+ol{margin:0 0 18px;padding-left:22px;max-width:80ch}li{margin:4px 0}
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+figure{margin:0}figcaption{margin-bottom:5px;color:var(--soft);font-size:15px}
+img{display:block;width:100%;aspect-ratio:1240/1754;border:1px solid var(--line);background:var(--card)}
+@media(max-width:1000px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{position:static;max-height:230px;border-right:0;border-bottom:1px solid var(--line)}header,section{padding-left:18px;padding-right:18px}}
+</style>
+<header><h1>Panchnama</h1>
+<p>Does the packet agree with the laboratory report and the licence? Here are 24 invented files. __NOTE__</p></header>
+<main><nav aria-label="Files"></nav><section aria-live="polite"></section></main>
+<script>
+const data=__DATA__;
+const nav=document.querySelector("nav"),view=document.querySelector("section");
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const tone=a=>!a?"":a.startsWith("NO MIS")?"no":a.startsWith("PAPER")?"paper":"officer";
+function show(id){
+  const f=data.files.find(x=>x.id===id)||data.files[0];
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===f.id));
+  view.replaceChildren(el("h2",f.id+". "+f.title));
+  const list=el("dl"),row=(k,v)=>list.append(el("dt",k),el("dd",v||"not run yet",tone(v)));
+  row("Expected answer",f.expected);row("Panchnama",f.got);row("One question to Patram",f.asked);
+  view.append(list);
+  if(f.points.length){const o=el("ol");f.points.forEach(p=>o.append(el("li",p.text+"."+(p.figures?" "+p.figures+".":"")+(p.rule?" Rule: "+p.rule+".":"")+(p.state==="read by eye"?" To be read by eye.":""))));view.append(o)}
+  const pages=el("div",null,"pages");
+  data.folders.forEach(([name,folder])=>{const fig=el("figure"),a=el("a"),img=el("img"),src="cases/"+folder+"/"+f.id+".jpg";
+    a.href=src;img.src=src;img.alt=name+" of file "+f.id;a.append(img);fig.append(el("figcaption",name),a);pages.append(fig)});
+  view.append(pages);history.replaceState(null,"","#"+f.id);
+}
+data.files.forEach(f=>{const b=el("button");b.dataset.id=f.id;b.append(el("b",f.id),el("span",f.title));b.onclick=()=>show(f.id);nav.append(b)});
+show(location.hash.slice(1));
+</script>
+</html>
