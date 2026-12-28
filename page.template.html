@@ -9,7 +9,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
 header{padding:28px 32px 20px;border-bottom:1px solid var(--line)}
 h1{margin:0;font-size:30px;font-weight:600}
-header p{margin:6px 0 0;max-width:70ch;color:var(--soft)}
+header p{margin:6px 0 0;max-width:80ch;color:var(--soft)}header a{color:var(--green)}
 main{display:grid;grid-template-columns:320px 1fr}
 nav{border-right:1px solid var(--line);padding:12px;max-height:calc(100vh - 130px);overflow:auto;position:sticky;top:0}
 nav button{display:grid;grid-template-columns:40px 1fr;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;text-align:left;font:15px/1.35 inherit;font-family:inherit;color:inherit;cursor:pointer}
@@ -30,7 +30,9 @@ img{display:block;width:100%;aspect-ratio:1240/1754;border:1px solid var(--line)
 @media(max-width:760px){main{grid-template-columns:1fr}nav{position:static;max-height:230px;border-right:0;border-bottom:1px solid var(--line)}header,section{padding-left:18px;padding-right:18px}}
 </style>
 <header><h1>Panchnama</h1>
-<p>Does the packet agree with the laboratory report and the licence? Here are 24 invented files. __NOTE__</p></header>
+<p>Does the packet agree with the laboratory report and the licence? Choose one of 24 invented files to see its four pages, the answer and the reasons. __NOTE__</p>
+<p>Start with <a href="#F03">F03</a>, "Low fat" with 11.2 g of fat. Then try <a href="#F07">F07</a>, a report about another batch, and <a href="#F13">F13</a>, a page with a planted message.</p>
+<p><a href="https://youtu.be/uhN0Uq9d_pE">Video</a> · <a href="https://github.com/Mahathi-Aishwarya/panchanama#readme">Repository and results of all 96 files</a> · <a href="https://github.com/Mahathi-Aishwarya/panchanama/blob/main/workflow/panchnama.json">Workflow file</a> to import in the <a href="https://playground.bharatgen.com/vision/studio/build">BharatGen Playground</a></p></header>
 <main><nav aria-label="Files"></nav><section aria-live="polite"></section></main>
 <script>
 const data=__DATA__;
@@ -51,6 +53,7 @@ function show(id){
   view.append(pages);history.replaceState(null,"","#"+f.id);
 }
 data.files.forEach(f=>{const b=el("button");b.dataset.id=f.id;b.append(el("b",f.id),el("span",f.title));b.onclick=()=>show(f.id);nav.append(b)});
-show(location.hash.slice(1));
+show(location.hash.slice(1)||"F03");
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
 </script>
 </html>
