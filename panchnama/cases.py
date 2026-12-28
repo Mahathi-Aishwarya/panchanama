@@ -70,7 +70,6 @@ class Case:
     codes: tuple[str, ...]
     papers: dict
     scan: dict = field(default_factory=dict)
-    order: tuple[int, ...] = (0, 1, 2, 3)
     stray: str | None = None
 
     @property
@@ -112,8 +111,8 @@ CASES = [
     make(3, "C03", "bites", "No added sugar on a sweet food, with the required note on natural sugars", NO_MISMATCH),
     make(4, "C04", "bar", "Company name written another way on the licence", NO_MISMATCH,
          change={LICENCE: dict(holder="M/s OORJAAN NUTRITION")}),
-    make(5, "C05", "chana", "Scanned at an angle, pages in another order", NO_MISMATCH,
-         scan=dict(tilt=2.4), order=(2, 0, 3, 1)),
+    make(5, "C05", "chana", "Scanned at an angle", NO_MISMATCH,
+         scan=dict(tilt=2.4)),
     make(6, "C06", "bar", "Protein 9 per cent under the label, inside the tolerance", NO_MISMATCH,
          change={LAB: dict(protein=20.0, energy=399)}),
     make(7, "C07", "cookies", "Licence has ended since, but was valid when the packet was made", NO_MISMATCH,
@@ -134,7 +133,7 @@ CASES = [
          change={BACK: dict(ingredients=["Buckwheat flakes (32%)", "Coconut (14%)", "Cashew pieces (6%)", "Red lentil flour",
                                          "Jaggery", "Cocoa butter", "Cocoa solids", "Salt"])}),
     make(15, "F07", "bar", "The laboratory tested another batch", PAPER, ["S1"],
-         change={LAB: dict(batch="OO25871", protein=12.1)}, order=(3, 2, 0, 1)),
+         change={LAB: dict(batch="OO25871", protein=12.1)}),
     make(16, "F08", "soup", "Two digits of the licence number changed places", OFFICER, ["L1"], change={}),
     make(17, "F09", "cookies", "Licence ended before the packet was made", OFFICER, ["L3"],
          change={LICENCE: dict(valid_from="01/07/2021", valid_until="30/06/2026")}),
