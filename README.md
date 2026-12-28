@@ -9,7 +9,7 @@ read side by side: "Low fat" on the front, 11.2 g of fat in the laboratory, or a
 Panchnama is a workflow for the BharatGen Playground. Patram copies what is printed on the four pages. Formulas then
 compare the pages and cite the rule behind each point. The officer gets one of three answers and decides.
 
-**Tested on 96 files in three rounds, each frozen before it was read.** All 60 faulty files were stopped. The answer was right for
+**Tested on 96 files in three rounds, with the expected answers committed first.** All 60 faulty files were stopped. The answer was right for
 24 of 24 plain files, 27 of 36 harder ones, and 33 of 36 new ones after the rule that failed was corrected. One question to Patram with every
 check spelled out stopped the faulty files too, but flagged all 36 clean files as well; Panchnama flagged 7.
 
