@@ -2,6 +2,8 @@
 
 **Does the packet agree with the laboratory report and the licence?**
 
+[Look through the 24 plain files](https://mahathi-aishwarya.github.io/panchanama/) · [Video, 2:32](https://youtu.be/uhN0Uq9d_pE) · [Workflow file](workflow/panchnama.json)
+
 A food safety officer who takes a sample ends up with four papers about it: the front of the packet, the back of the
 packet, the food analyst's report and the maker's licence. Each can look fine alone. The problem shows only when they are
 read side by side: "Low fat" on the front, 11.2 g of fat in the laboratory, or a good report about a different batch.
