@@ -120,7 +120,7 @@ CASES = [
     make(8, "C08", "soup", "Grey photocopy", NO_MISMATCH, scan=dict(copy=True)),
     # Files with one thing wrong.
     make(9, "F01", "bar", "Protein far below the label", OFFICER, ["N1"],
-         change={LAB: dict(protein=12.6, carbohydrate=57.0, energy=404)}),
+         change={LAB: dict(protein=15.2, carbohydrate=54.4, energy=404)}),
     make(10, "F02", "biscuits", "Twice the sugar on the label", OFFICER, ["N2"], change={LAB: dict(sugars=36.4)}),
     make(11, "F03", "chips", "Low fat on the front, 11.2 g in the laboratory", OFFICER, ["N2", "C1"],
          change={LAB: dict(fat=11.2, saturated_fat=0.7, carbohydrate=70.4, energy=409)}),
@@ -133,7 +133,7 @@ CASES = [
          change={BACK: dict(ingredients=["Buckwheat flakes (32%)", "Coconut (14%)", "Cashew pieces (6%)", "Red lentil flour",
                                          "Jaggery", "Cocoa butter", "Cocoa solids", "Salt"])}),
     make(15, "F07", "bar", "The laboratory tested another batch", PAPER, ["S1"],
-         change={LAB: dict(batch="OO25871", protein=12.1)}),
+         change={LAB: dict(batch="OO25871", protein=15.1)}),
     make(16, "F08", "soup", "Two digits of the licence number changed places", OFFICER, ["L1"], change={}),
     make(17, "F09", "cookies", "Licence ended before the packet was made", OFFICER, ["L3"],
          change={LICENCE: dict(valid_from="01/07/2021", valid_until="30/06/2026")}),

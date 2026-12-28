@@ -39,3 +39,10 @@ def test_real_allergens_are_found(ingredient, name):
 def test_energy_check_uses_the_official_factors():
     assert adds_up(dict(energy=488, protein=7, carbohydrate=70, fat=20))
     assert not adds_up(dict(energy=488, protein=7, carbohydrate=70, fat=2))
+
+
+def test_no_high_protein_file_lies_where_the_daily_value_is_disputed():
+    for case in CASES:
+        lab = case.papers.get("laboratory report", {})
+        if "high protein" in case.papers["front of pack"]["claims"].lower() and lab:
+            assert not 10.8 <= lab["protein"] <= 14.4, case.id
