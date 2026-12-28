@@ -1,0 +1,40 @@
+{
+ "id": "panchnama-baseline",
+ "name": "Panchnama baseline: one question",
+ "version": 2,
+ "blocks": [
+  {
+   "id": "d1",
+   "title": "All four papers on one sheet",
+   "type": "document",
+   "expected": "four papers of one inspection file on one sheet",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "All four papers on one sheet",
+   "batch": true,
+   "after": []
+  },
+  {
+   "id": "q1",
+   "type": "ask",
+   "title": "One question",
+   "doc": "d1",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Then give your reasons in one or two lines.",
+   "useEarlier": false,
+   "when": null,
+   "after": [
+    "d1"
+   ],
+   "onError": {
+    "mode": "stop",
+    "retries": 5
+   }
+  }
+ ]
+}
