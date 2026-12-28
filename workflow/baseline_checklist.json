@@ -1,0 +1,40 @@
+{
+ "id": "panchnama-baseline-checklist",
+ "name": "Panchnama baseline: checklist",
+ "version": 2,
+ "blocks": [
+  {
+   "id": "d1",
+   "title": "All four papers on one sheet",
+   "type": "document",
+   "expected": "four papers of one inspection file on one sheet",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "All four papers on one sheet",
+   "batch": true,
+   "after": []
+  },
+  {
+   "id": "q1",
+   "type": "ask",
+   "title": "Checklist question",
+   "doc": "d1",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "prompt": "You are a food safety officer in India. This page shows four papers side by side: the front of a food packet, its back, the laboratory report on a sample, and the maker's food licence. Check the file. Answer with one line: NO MISMATCH FOUND if everything agrees, OFFICER MUST CHECK if something does not agree, or PAPER NEEDED if a paper is missing, unreadable or about another sample. Work through this list before you answer. 1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? 3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. 4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. 5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. 6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? 7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? 8. Are the licence number and the company the same on the packet and the licence, digit by digit? 9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate + 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail.",
+   "useEarlier": false,
+   "when": null,
+   "after": [
+    "d1"
+   ],
+   "onError": {
+    "mode": "stop",
+    "retries": 5
+   }
+  }
+ ]
+}

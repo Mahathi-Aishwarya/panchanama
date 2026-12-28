@@ -305,16 +305,36 @@ QUESTION = (
     "or about another sample. Then give your reasons in one or two lines.")
 
 
-def build_baseline():
-    """The comparison: the same model gets the same four pages and one plain question."""
-    return {"id": "panchnama-baseline", "name": "Panchnama baseline: one question", "version": 2, "blocks": [
+CHECKLIST = QUESTION.replace("Then give your reasons in one or two lines.", (
+    "Work through this list before you answer. "
+    "1. Is every paper there and readable? 2. Is the batch number on the packet the same as in the laboratory report? "
+    "3. Was the sample analysed before the best before date? If 1, 2 or 3 fails, answer PAPER NEEDED. "
+    "4. Compare each figure per 100 g on the packet with the laboratory's figure: protein may not be more than 10 per cent below "
+    "the label, and energy, sugars, fat, saturated fat and sodium may not be more than 10 per cent above it. "
+    "5. Do the figures support the claims on the front? Low fat: at most 3 g fat. Low sugar: at most 5 g sugars. Sugar free: at "
+    "most 0.5 g sugars. Low sodium: at most 120 mg sodium. High protein: at least 10.8 g protein. "
+    "6. If the front says no added sugar, is there no sugar, jaggery, honey or syrup in the ingredients? "
+    "7. Is every allergen in the ingredients (wheat, oats, milk, egg, fish, crustacean, nut, soy, sulphite) declared? "
+    "8. Are the licence number and the company the same on the packet and the licence, digit by digit? "
+    "9. Was the licence valid on the date of manufacture? 10. Is the energy on the label close to 4 x protein + 4 x carbohydrate "
+    "+ 9 x fat? If any of 4 to 10 fails, answer OFFICER MUST CHECK. Then name the points that fail."))
+
+
+def build_baseline(name="one question", title="One question", prompt=QUESTION):
+    """The comparison: the same model gets the same four pages and one question."""
+    return {"id": "panchnama-baseline" + ("-checklist" if name == "checklist" else ""), "name": f"Panchnama baseline: {name}", "version": 2, "blocks": [
         document(1, "All four papers on one sheet", "four papers of one inspection file on one sheet"),
-        {"id": "q1", "type": "ask", "title": "One question", "doc": "d1", "pages": {"mode": "first", "list": ""},
-         "prompt": QUESTION, "useEarlier": False, "when": None, "after": ["d1"], "onError": {"mode": "stop", "retries": 5}}]}
+        {"id": "q1", "type": "ask", "title": title, "doc": "d1", "pages": {"mode": "first", "list": ""},
+         "prompt": prompt, "useEarlier": False, "when": None, "after": ["d1"], "onError": {"mode": "stop", "retries": 5}}]}
+
+
+def build_checklist():
+    """A stronger comparison: the question spells out every check with its limit."""
+    return build_baseline("checklist", "Checklist question", CHECKLIST)
 
 
 def main():
-    for name, workflow in (("panchnama", build()), ("baseline", build_baseline())):
+    for name, workflow in (("panchnama", build()), ("baseline", build_baseline()), ("baseline_checklist", build_checklist())):
         out = HERE / f"{name}.json"
         out.write_text(json.dumps(workflow, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {out.name}: {len(workflow['blocks'])} blocks")
