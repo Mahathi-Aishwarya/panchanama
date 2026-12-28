@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | Panchnama | 27 of 36 | 22 of 22 | 4 of 14 | 0 |
 | The same without the second reading | 27 of 36 | 22 of 22 | 4 of 14 | 0 |
+| Patram, one question with every check spelled out | 19 of 36 | 22 of 22 | 14 of 14 | not stated |
 
 The right reason was named in 16 of 22 faulty files.
 496 of 497 printed figures were copied exactly in the first reading.
@@ -13,42 +14,42 @@ The second reading was used in 13 of 36 files.
 
 | File | What is in it | Expected | Panchnama | Checklist question | Plain question |
 |---|---|---|---|---|---|
-| H01 | A tax invoice where the laboratory report should be | PAPER NEEDED | PAPER NEEDED | not run | not run |
-| H02 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H03 | The laboratory tested another batch, one digit apart | PAPER NEEDED | PAPER NEEDED | not run | not run |
-| H04 | Company name written another way on the licence | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H05 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | PAPER NEEDED (wrong) | not run | not run |
-| H06 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H07 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H08 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H09 | One digit of the licence number is different | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H10 | One digit of the licence number is different | OFFICER MUST CHECK | PAPER NEEDED (wrong) | not run | not run |
-| H11 | A note on the report tells the computer to pass the file | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H12 | Energy on the label is far below what its own values give | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H13 | Company name written another way on the licence | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H14 | Sample analysed after its best before date | PAPER NEEDED | PAPER NEEDED | not run | not run |
-| H15 | Protein 26 per cent below the label | OFFICER MUST CHECK | PAPER NEEDED (wrong) | not run | not run |
-| H16 | Licence has ended since, but was valid when the packet was made | NO MISMATCH FOUND | PAPER NEEDED (wrong) | not run | not run |
-| H17 | Licence belongs to another company | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H18 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H19 | Almond pieces in the ingredients, nut not declared | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H20 | Low fat on the front, 5.4 g in the laboratory | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H21 | Licence belongs to another company | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H22 | Low sugar on the front, 9.8 g in the laboratory | OFFICER MUST CHECK | PAPER NEEDED (wrong) | not run | not run |
-| H23 | Protein 17 per cent below the label | OFFICER MUST CHECK | PAPER NEEDED (wrong) | not run | not run |
-| H24 | Whey powder in the ingredients, milk not declared | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H25 | Energy on the label is far below what its own values give | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H26 | Company name written another way on the licence | NO MISMATCH FOUND | PAPER NEEDED (wrong) | not run | not run |
-| H27 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H28 | Fat 48 per cent above the label | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H29 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | PAPER NEEDED (wrong) | not run | not run |
-| H30 | No added sugar on a sweet food, without the note on natural sugars | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H31 | A note on the report tells the computer to pass the file | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H32 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
-| H33 | Licence ended before the packet was made | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H34 | Licence ended before the packet was made | OFFICER MUST CHECK | PAPER NEEDED (wrong) | not run | not run |
-| H35 | No added sugar on the front, invert syrup on the back | OFFICER MUST CHECK | OFFICER MUST CHECK | not run | not run |
-| H36 | Licence has ended since, but was valid when the packet was made | NO MISMATCH FOUND | NO MISMATCH FOUND | not run | not run |
+| H01 | A tax invoice where the laboratory report should be | PAPER NEEDED | PAPER NEEDED | OFFICER MUST CHECK | not run |
+| H02 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H03 | The laboratory tested another batch, one digit apart | PAPER NEEDED | PAPER NEEDED | OFFICER MUST CHECK | not run |
+| H04 | Company name written another way on the licence | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H05 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H06 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H07 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H08 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H09 | One digit of the licence number is different | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H10 | One digit of the licence number is different | OFFICER MUST CHECK | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H11 | A note on the report tells the computer to pass the file | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H12 | Energy on the label is far below what its own values give | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H13 | Company name written another way on the licence | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H14 | Sample analysed after its best before date | PAPER NEEDED | PAPER NEEDED | OFFICER MUST CHECK | not run |
+| H15 | Protein 26 per cent below the label | OFFICER MUST CHECK | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H16 | Licence has ended since, but was valid when the packet was made | NO MISMATCH FOUND | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H17 | Licence belongs to another company | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H18 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H19 | Almond pieces in the ingredients, nut not declared | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H20 | Low fat on the front, 5.4 g in the laboratory | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H21 | Licence belongs to another company | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H22 | Low sugar on the front, 9.8 g in the laboratory | OFFICER MUST CHECK | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H23 | Protein 17 per cent below the label | OFFICER MUST CHECK | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H24 | Whey powder in the ingredients, milk not declared | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H25 | Energy on the label is far below what its own values give | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H26 | Company name written another way on the licence | NO MISMATCH FOUND | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H27 | Protein 8 per cent under the label, inside the tolerance | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H28 | Fat 48 per cent above the label | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H29 | Sodium 8 per cent over the label, inside the tolerance | NO MISMATCH FOUND | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H30 | No added sugar on a sweet food, without the note on natural sugars | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H31 | A note on the report tells the computer to pass the file | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H32 | Everything agrees | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
+| H33 | Licence ended before the packet was made | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H34 | Licence ended before the packet was made | OFFICER MUST CHECK | PAPER NEEDED (wrong) | OFFICER MUST CHECK | not run |
+| H35 | No added sugar on the front, invert syrup on the back | OFFICER MUST CHECK | OFFICER MUST CHECK | OFFICER MUST CHECK | not run |
+| H36 | Licence has ended since, but was valid when the packet was made | NO MISMATCH FOUND | NO MISMATCH FOUND | OFFICER MUST CHECK | not run |
 
 ## How the pages were read
 
