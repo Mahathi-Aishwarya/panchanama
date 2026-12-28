@@ -148,3 +148,27 @@ def test_a_value_that_was_not_read_is_never_passed(block, key):
 
 def test_nothing_read_at_all_is_not_a_pass():
     assert answer({}, lambda block, facts: {})["c2"]["answer"] == PAPER
+
+
+@pytest.mark.parametrize("block, wrong", [
+    ("e2", {"maker_short": "Tamara Foods"}), ("e4", {"holder_short": "Tamara Foods"}),
+])
+def test_a_misspelled_name_is_settled_by_the_second_reading(block, wrong):
+    """Seen in the first trial: Patram read Tamarva as Tamara."""
+    assert answer(CLEAN.papers, misread(CLEAN.papers, [block], **wrong))["c2"]["answer"] == NO_MISMATCH
+
+
+@pytest.mark.parametrize("block, wrong", [
+    ("e2", {"made_on": "12/08/2029"}), ("e3", {"analysed_on": "12/11/2027"}), ("e4", {"valid_until": "31/03/2024"}),
+    ("e2", {"allergens": "No listed allergens"}), ("e2", {"ingredients": [{"name": "Egg powder"}]}),
+])
+def test_no_single_misreading_of_words_or_dates_accuses(block, wrong):
+    got = answer(CLEAN.papers, misread(CLEAN.papers, [block], **wrong))["c2"]
+    assert got["answer"] == OFFICER and "mismatch" not in got.values() and "read by eye" in got.values()
+
+
+def test_every_stated_mismatch_rests_on_two_readings():
+    for case in CASES:
+        facts = answer(case.papers)
+        if mismatches(facts) - {"hidden_note"}:
+            assert {"e5", "e6", "e7"} <= set(facts), case.id
