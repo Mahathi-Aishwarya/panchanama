@@ -103,7 +103,7 @@ In the Playground, import [`workflow/panchnama.json`](workflow/panchnama.json) a
 Use the page with the same name from each folder, for example `F03.jpg`. For the baseline, import
 [`workflow/baseline.json`](workflow/baseline.json) and use `cases/one_sheet`. Export the raw results into `results/raw/`.
 
-On your computer, with Python 3.11 or later:
+On your computer (tested with Python 3.13):
 
 ```sh
 pip install -r requirements.txt
