@@ -11,7 +11,7 @@ from panchnama.cases import CASES, base
 from panchnama.formula import Formula
 from panchnama.rules import BACK, FRONT, LAB, LICENCE, NO_MISMATCH, OFFICER, PAPER, judge
 from panchnama.simulate import model_steps, perfect_reader, run
-from workflow.build_workflow import build, build_baseline
+from workflow.build_workflow import build, build_baseline, build_checklist
 
 CLAIM_WORDS = [c.words[0].capitalize() for c in fssai.CLAIMS.values()] + ["No added sugar"]
 INGREDIENTS = ["Egg powder", "Honey", "Fish oil", "Coconut milk", "Eggplant", "Prawn powder", "Wheat bran", "Rolled oats",
@@ -26,7 +26,8 @@ def answer(papers, reader=None):
 
 
 def test_saved_files_are_up_to_date():
-    for name, made in (("panchnama", WORKFLOW), ("baseline", build_baseline())):
+    for name, made in (("panchnama", WORKFLOW), ("baseline", build_baseline()),
+                       ("baseline_checklist", build_checklist())):
         assert json.loads((ROOT / "workflow" / f"{name}.json").read_text(encoding="utf-8")) == made
 
 

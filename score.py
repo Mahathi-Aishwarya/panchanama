@@ -39,6 +39,10 @@ def which_case(record: dict):
     return next((c for c in CASES if {c.papers[p]["licence_number"] for p in (BACK, LICENCE)} & read), None)
 
 
+def is_checklist(record: dict) -> bool:
+    return any("checklist" in (e.get("title") or "").lower() for e in (record.get("log") or {}).get("entries", []))
+
+
 def baseline_answer(record: dict) -> str | None:
     entries = (record.get("log") or {}).get("entries", [])
     said = next((e.get("answer") or "" for e in entries if e.get("type") == "ask"), None)
@@ -48,9 +52,9 @@ def baseline_answer(record: dict) -> str | None:
     return found[min(found)] if found else NO_ANSWER
 
 
-def load() -> tuple[dict, dict, list[str]]:
+def load() -> tuple[dict, dict, dict, list[str]]:
     """The first run of each file counts. Later runs of the same file are named, not used."""
-    main, baseline, notes = {}, {}, []
+    main, baseline, checklist, notes = {}, {}, {}, []
     for path in sorted(RAW.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         for record in data if isinstance(data, list) else [data]:
@@ -58,12 +62,16 @@ def load() -> tuple[dict, dict, list[str]]:
             if case is None:
                 notes.append(f"{path.name}: a run that belongs to no file of the test set was left out")
                 continue
-            table, value = (baseline, said) if said is not None else (main, record.get("facts") or {})
+            if record.get("error"):
+                notes.append(f"{path.name}: {case.id} ended without an answer ({record['error']}) and is not counted")
+                continue
+            table, value = (main, record.get("facts") or {}) if said is None else (
+                checklist if is_checklist(record) else baseline, said)
             if case.id in table:
                 notes.append(f"{path.name}: {case.id} was run again; the first run counts")
             else:
                 table[case.id] = value
-    return main, baseline, notes
+    return main, baseline, checklist, notes
 
 
 def answer(facts: dict) -> str:
@@ -121,11 +129,12 @@ def reading(main: dict) -> tuple[int, int, list[str]]:
     return good, total, slips
 
 
-def report(main: dict, baseline: dict, notes: list[str]) -> tuple[str, str]:
+def report(main: dict, baseline: dict, checklist: dict, notes: list[str]) -> tuple[str, str]:
     answers, single = {k: answer(v) for k, v in main.items()}, {k: one_reading(v) for k, v in main.items()}
     rows = [("Panchnama", answers, wrongly_stated(main)),
             ("The same without the second reading", {k: answer(v) for k, v in single.items()}, wrongly_stated(single)),
-            ("One question to Patram", baseline, "not stated")]
+            ("Patram, one question with every check spelled out", checklist, "not stated"),
+            ("Patram, one plain question", baseline, "not stated")]
     table = ["| | Right answer | Faulty files stopped | Clean files flagged | Points wrongly stated as a mismatch |",
              "|---|---|---|---|---|"]
     table += [f"| {name} | " + " | ".join(tally(a)) + f" | {wrong} |" for name, a, wrong in rows if a]
@@ -135,11 +144,11 @@ def report(main: dict, baseline: dict, notes: list[str]) -> tuple[str, str]:
     facts = [f"The right reason was named in {named} of {faulty} faulty files.",
              f"{good} of {total} printed figures were copied exactly in the first reading.",
              f"The second reading was used in {again} of {len(main)} files."]
-    detail = ["| File | What is in it | Expected | Panchnama | One question |", "|---|---|---|---|---|"]
+    detail = ["| File | What is in it | Expected | Panchnama | Checklist question | Plain question |", "|---|---|---|---|---|---|"]
     for c in CASES:
         got = answers.get(c.id, "not run")
         detail.append(f"| {c.id} | {c.title} | {c.outcome} | {got}{'' if got in (c.outcome, 'not run') else ' (wrong)'} | "
-                      f"{baseline.get(c.id, 'not run')} |")
+                      f"{checklist.get(c.id, 'not run')} | {baseline.get(c.id, 'not run')} |")
     full = ["# Results", "", *table, "", *facts, "", "## Every file", "", *detail]
     if slips:
         full += ["", "## Figures that were misread", "", *(f"- {s}" for s in slips)]
@@ -152,12 +161,12 @@ def main() -> None:
     if "--dry-run" in sys.argv:
         simulated = {c.id: run(WORKFLOW, perfect_reader(c.papers)) for c in CASES}
         print("Dry run with a perfect reader. This tests the rules and says nothing about Patram.\n")
-        print(report(simulated, {}, [])[0])
+        print(report(simulated, {}, {}, [])[0])
         return
-    runs, baseline, notes = load()
-    if not runs and not baseline:
+    runs, baseline, checklist, notes = load()
+    if not runs and not baseline and not checklist:
         sys.exit("results/raw/ holds no exported runs yet. Try: python score.py --dry-run")
-    full, short = report(runs, baseline, notes)
+    full, short = report(runs, baseline, checklist, notes)
     REPORT.write_text(full, encoding="utf-8", newline="\n")
     text = README.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- results -->\n).*?(\n<!-- /results -->)", lambda m: m[1] + short + m[2], text, flags=re.S)

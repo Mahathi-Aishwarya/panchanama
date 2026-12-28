@@ -42,7 +42,7 @@ function show(id){
   nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===f.id));
   view.replaceChildren(el("h2",f.id+". "+f.title));
   const list=el("dl"),row=(k,v)=>list.append(el("dt",k),el("dd",v||"not run yet",tone(v)));
-  row("Expected answer",f.expected);row("Panchnama",f.got);row("One question to Patram",f.asked);
+  row("Expected answer",f.expected);row("Panchnama",f.got);row("Patram, checklist question",f.listed);row("Patram, plain question",f.asked);
   view.append(list);
   if(f.points.length){const o=el("ol");f.points.forEach(p=>o.append(el("li",p.text+"."+(p.figures?" "+p.figures+".":"")+(p.rule?" Rule: "+p.rule+".":"")+(p.state==="read by eye"?" To be read by eye.":""))));view.append(o)}
   const pages=el("div",null,"pages");

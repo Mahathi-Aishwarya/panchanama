@@ -3,7 +3,7 @@ import json
 import score
 from panchnama.cases import CASES
 from panchnama.record import draft, points
-from panchnama.rules import BACK, NO_MISMATCH, OFFICER
+from panchnama.rules import BACK, NO_MISMATCH, OFFICER, PAPER
 from panchnama.simulate import perfect_reader, run
 
 
@@ -42,11 +42,14 @@ def test_one_reading_accuses_where_the_second_look_does_not():
 def test_exports_are_matched_to_files_and_the_first_run_counts(tmp_path, monkeypatch):
     monkeypatch.setattr(score, "RAW", tmp_path)
     ask = {"entries": [{"type": "document"}, {"type": "ask", "answer": "Officer must check\nThe batch differs."}]}
+    listed = {"entries": [{"type": "ask", "title": "Checklist question", "answer": "PAPER NEEDED\n2 fails."}]}
     runs = [{"file": "F03.jpg", "facts": simulate(case("F03"))}, {"file": None, "facts": simulate(case("F08"))},
-            {"file": "F03.jpg", "facts": {}}, {"file": "F03.jpg", "facts": {}, "log": ask}, {"file": "holiday.jpg", "facts": {}}]
+            {"file": "F03.jpg", "facts": {}}, {"file": "F03.jpg", "facts": {}, "log": ask}, {"file": "holiday.jpg", "facts": {}},
+            {"file": "F01.jpg", "facts": {}, "error": "Network Error"}, {"file": "F03.jpg", "facts": {}, "log": listed}]
     (tmp_path / "a.json").write_text(json.dumps(runs), encoding="utf-8")
-    main, baseline, notes = score.load()
-    assert set(main) == {"F03", "F08"} and main["F03"] and baseline == {"F03": OFFICER} and len(notes) == 2
+    main, baseline, checklist, notes = score.load()
+    assert set(main) == {"F03", "F08"} and main["F03"] and baseline == {"F03": OFFICER} and len(notes) == 3
+    assert checklist == {"F03": PAPER}
 
 
 def test_an_unclear_baseline_answer_is_not_guessed():

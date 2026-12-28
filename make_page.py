@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    runs, baseline, _ = load() if RAW.exists() else ({}, {}, [])
+    runs, baseline, checklist, _ = load() if RAW.exists() else ({}, {}, {}, [])
     files = [dict(id=c.id, title=c.title, expected=c.outcome, got=answer(runs[c.id]) if c.id in runs else None,
-                  asked=baseline.get(c.id), points=points(runs[c.id], WORKFLOW) if c.id in runs else []) for c in CASES]
+                  asked=baseline.get(c.id), listed=checklist.get(c.id), points=points(runs[c.id], WORKFLOW) if c.id in runs else []) for c in CASES]
     data = json.dumps(dict(files=files, folders=[[k.capitalize(), v] for k, v in FOLDERS.items()]), ensure_ascii=False)
     page = (ROOT / "page.template.html").read_text(encoding="utf-8")
     note = f"{len(runs)} of 24 files have a live run." if runs else "No live run is shown yet. The expected answers were written first."
